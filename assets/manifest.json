@@ -1,520 +1,546 @@
 {
-  "cast": {
-    "dog_run": {
-      "file": "sprites/dog_run.png",
-      "fw": 420,
-      "fh": 300,
-      "frames": 5,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.9
-      ]
-    },
-    "dog_tumble": {
-      "file": "sprites/dog_tumble.png",
-      "fw": 420,
-      "fh": 300,
-      "frames": 3,
-      "fps": 8,
-      "loop": false,
-      "pivot": [
-        0.5,
-        0.9
-      ]
-    },
-    "sled_idle": {
-      "file": "sprites/sled_idle.png",
-      "fw": 560,
-      "fh": 340,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "couple_wave": {
-      "file": "sprites/couple_wave.png",
-      "fw": 480,
-      "fh": 380,
-      "frames": 4,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "sled_dog": {
-      "file": "sprites/sled_dog.png",
-      "fw": 1075,
-      "fh": 553,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.92
-      ],
-      "note": "combined rig: sleigh without baked reins, couple, dog at 62% of sleigh height. Two reins from her hands converge on the harness ring at the dog's shoulders."
-    }
+ "cast": {
+  "dog_run": {
+   "file": "sprites/dog_run.png",
+   "fw": 420,
+   "fh": 300,
+   "frames": 5,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.9
+   ]
   },
-  "obstacles": {
-    "drone": {
-      "file": "sprites/drone.png",
-      "fw": 260,
-      "fh": 220,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.5
-      ]
-    },
-    "drone_b": {
-      "file": "sprites/drone_b.png",
-      "fw": 260,
-      "fh": 220,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    }
+  "dog_tumble": {
+   "file": "sprites/dog_tumble.png",
+   "fw": 420,
+   "fh": 300,
+   "frames": 3,
+   "fps": 8,
+   "loop": false,
+   "pivot": [
+    0.5,
+    0.9
+   ]
   },
-  "houses": {
-    "house_a": {
-      "file": "sprites/house_a.png",
-      "fw": 640,
-      "fh": 580,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ],
-      "dropZone": [
-        287,
-        20,
-        84,
-        22
-      ]
-    },
-    "house_b": {
-      "file": "sprites/house_b.png",
-      "fw": 640,
-      "fh": 580,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ],
-      "dropZone": [
-        268,
-        0,
-        48,
-        22
-      ]
-    },
-    "house_c": {
-      "file": "sprites/house_c.png",
-      "fw": 640,
-      "fh": 580,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ],
-      "dropZone": [
-        248,
-        75,
-        83,
-        22
-      ]
-    },
-    "house_d": {
-      "file": "sprites/house_d.png",
-      "fw": 640,
-      "fh": 580,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ],
-      "dropZone": [
-        264,
-        0,
-        62,
-        22
-      ]
-    }
+  "sled_idle": {
+   "file": "sprites/sled_idle.png",
+   "fw": 560,
+   "fh": 340,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
   },
-  "props": {
-    "pine": {
-      "file": "sprites/pine.png",
-      "fw": 340,
-      "fh": 440,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "fence": {
-      "file": "sprites/fence.png",
-      "fw": 520,
-      "fh": 180,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "lamp": {
-      "file": "sprites/lamp.png",
-      "fw": 200,
-      "fh": 420,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "snowbank": {
-      "file": "sprites/snowbank.png",
-      "fw": 1200,
-      "fh": 300,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    }
+  "couple_wave": {
+   "file": "sprites/couple_wave.png",
+   "fw": 480,
+   "fh": 380,
+   "frames": 4,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
   },
-  "background": {
-    "hills_far": {
-      "file": "sprites/hills_far.png",
-      "fw": 1600,
-      "fh": 400,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "cloud": {
-      "file": "sprites/cloud.png",
-      "fw": 700,
-      "fh": 280,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "village_far": {
-      "file": "sprites/village_far.png",
-      "fw": 1600,
-      "fh": 380,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "moon": {
-      "file": "sprites/moon.png",
-      "fw": 280,
-      "fh": 280,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "village_far_tiled": {
-      "file": "sprites/village_far_tile.png",
-      "fw": 1600,
-      "fh": 380,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        1.0
-      ],
-      "note": "mirrored so it repeats without a seam"
-    }
+  "sled_dog": {
+   "file": "sprites/sled_dog.png",
+   "fw": 1203,
+   "fh": 555,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.2944,
+    1.0
+   ],
+   "note": "single frame of the combined rig, normal pose. Prefer cast.sled_dog_run, which is the same rig with the dog animated"
   },
-  "pickups": {
-    "star": {
-      "file": "sprites/star.png",
-      "fw": 180,
-      "fh": 180,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "present": {
-      "file": "sprites/present.png",
-      "fw": 150,
-      "fh": 150,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    }
+  "sled_dog_run": {
+   "file": "sprites/sled_dog_run.png",
+   "fw": 1121,
+   "fh": 571,
+   "frames": 5,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.2944,
+    1.0
+   ],
+   "note": "combined rig, dog animated: sleigh, couple, dog and both reins are already composed, one cell per dog frame. Pivot is the bottom centre of the sleigh runners, so place the rig by its runners and it sits on the lane. Dog cells share one crop box, so the dog does not jitter between frames"
   },
-  "env": {
-    "env_house_tall": {
-      "file": "sprites/env_house_tall.png",
-      "fw": 460,
-      "fh": 560,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "env_house_wide": {
-      "file": "sprites/env_house_wide.png",
-      "fw": 640,
-      "fh": 460,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "env_church": {
-      "file": "sprites/env_church.png",
-      "fw": 400,
-      "fh": 560,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "env_house_round": {
-      "file": "sprites/env_house_round.png",
-      "fw": 460,
-      "fh": 500,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "env_pine_tall": {
-      "file": "sprites/env_pine_tall.png",
-      "fw": 320,
-      "fh": 480,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "env_pine_med": {
-      "file": "sprites/env_pine_med.png",
-      "fw": 280,
-      "fh": 360,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "env_shrub": {
-      "file": "sprites/env_shrub.png",
-      "fw": 220,
-      "fh": 200,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "env_ridge": {
-      "file": "sprites/env_ridge.png",
-      "fw": 1600,
-      "fh": 420,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    }
-  },
-  "env3": {
-    "env3_house_small": {
-      "file": "sprites/env3_house_small.png",
-      "fw": 520,
-      "fh": 480,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ],
-      "dropZone": [
-        171,
-        0,
-        147,
-        26
-      ]
-    },
-    "env3_house_two": {
-      "file": "sprites/env3_house_two.png",
-      "fw": 520,
-      "fh": 560,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ],
-      "dropZone": [
-        252,
-        0,
-        157,
-        26
-      ]
-    },
-    "env3_house_cottage": {
-      "file": "sprites/env3_house_cottage.png",
-      "fw": 640,
-      "fh": 440,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ],
-      "dropZone": [
-        357,
-        0,
-        146,
-        26
-      ]
-    }
-  },
-  "env4": {
-    "env_deer": {
-      "file": "sprites/env_deer.png",
-      "fw": 260,
-      "fh": 260,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "env_doe_fawn": {
-      "file": "sprites/env_doe_fawn.png",
-      "fw": 300,
-      "fh": 250,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "env_rocks": {
-      "file": "sprites/env_rocks.png",
-      "fw": 240,
-      "fh": 180,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "env_log": {
-      "file": "sprites/env_log.png",
-      "fw": 260,
-      "fh": 150,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    },
-    "env_birches": {
-      "file": "sprites/env_birches.png",
-      "fw": 200,
-      "fh": 320,
-      "frames": 1,
-      "fps": 8,
-      "loop": true,
-      "pivot": [
-        0.5,
-        0.85
-      ]
-    }
+  "sled_dog_run_drop": {
+   "file": "sprites/sled_dog_run_drop.png",
+   "fw": 1239,
+   "fh": 572,
+   "frames": 5,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.314,
+    1.0
+   ],
+   "note": "same rig with the man mid throw. Height matched to sled_dog_run, so swapping to this for the throw cannot resize the characters. Swap for about 300ms on tap, then swap back"
   }
+ },
+ "obstacles": {
+  "drone": {
+   "file": "sprites/drone.png",
+   "fw": 260,
+   "fh": 220,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.5
+   ]
+  },
+  "drone_b": {
+   "file": "sprites/drone_b.png",
+   "fw": 260,
+   "fh": 220,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  }
+ },
+ "houses": {
+  "house_a": {
+   "file": "sprites/house_a.png",
+   "fw": 640,
+   "fh": 580,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "dropZone": [
+    287,
+    20,
+    84,
+    22
+   ]
+  },
+  "house_b": {
+   "file": "sprites/house_b.png",
+   "fw": 640,
+   "fh": 580,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "dropZone": [
+    268,
+    0,
+    48,
+    22
+   ]
+  },
+  "house_c": {
+   "file": "sprites/house_c.png",
+   "fw": 640,
+   "fh": 580,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "dropZone": [
+    248,
+    75,
+    83,
+    22
+   ]
+  },
+  "house_d": {
+   "file": "sprites/house_d.png",
+   "fw": 640,
+   "fh": 580,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "dropZone": [
+    264,
+    0,
+    62,
+    22
+   ]
+  }
+ },
+ "props": {
+  "pine": {
+   "file": "sprites/pine.png",
+   "fw": 340,
+   "fh": 440,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "fence": {
+   "file": "sprites/fence.png",
+   "fw": 520,
+   "fh": 180,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "lamp": {
+   "file": "sprites/lamp.png",
+   "fw": 200,
+   "fh": 420,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "snowbank": {
+   "file": "sprites/snowbank.png",
+   "fw": 1200,
+   "fh": 300,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  }
+ },
+ "background": {
+  "hills_far": {
+   "file": "sprites/hills_far.png",
+   "fw": 1600,
+   "fh": 400,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "cloud": {
+   "file": "sprites/cloud.png",
+   "fw": 700,
+   "fh": 280,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "village_far": {
+   "file": "sprites/village_far.png",
+   "fw": 1600,
+   "fh": 380,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "moon": {
+   "file": "sprites/moon.png",
+   "fw": 280,
+   "fh": 280,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "village_far_tiled": {
+   "file": "sprites/village_far_tile.png",
+   "fw": 1600,
+   "fh": 380,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "note": "mirrored so it repeats without a seam"
+  }
+ },
+ "pickups": {
+  "star": {
+   "file": "sprites/star.png",
+   "fw": 180,
+   "fh": 180,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "present": {
+   "file": "sprites/present.png",
+   "fw": 150,
+   "fh": 150,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  }
+ },
+ "env": {
+  "env_house_tall": {
+   "file": "sprites/env_house_tall.png",
+   "fw": 460,
+   "fh": 560,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "env_house_wide": {
+   "file": "sprites/env_house_wide.png",
+   "fw": 640,
+   "fh": 460,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "env_church": {
+   "file": "sprites/env_church.png",
+   "fw": 400,
+   "fh": 560,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "env_house_round": {
+   "file": "sprites/env_house_round.png",
+   "fw": 460,
+   "fh": 500,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "env_pine_tall": {
+   "file": "sprites/env_pine_tall.png",
+   "fw": 320,
+   "fh": 480,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "env_pine_med": {
+   "file": "sprites/env_pine_med.png",
+   "fw": 280,
+   "fh": 360,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "env_shrub": {
+   "file": "sprites/env_shrub.png",
+   "fw": 220,
+   "fh": 200,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "env_ridge": {
+   "file": "sprites/env_ridge.png",
+   "fw": 1600,
+   "fh": 420,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  }
+ },
+ "env3": {
+  "env3_house_small": {
+   "file": "sprites/env3_house_small.png",
+   "fw": 520,
+   "fh": 480,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "dropZone": [
+    171,
+    0,
+    147,
+    26
+   ]
+  },
+  "env3_house_two": {
+   "file": "sprites/env3_house_two.png",
+   "fw": 520,
+   "fh": 560,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "dropZone": [
+    252,
+    0,
+    157,
+    26
+   ]
+  },
+  "env3_house_cottage": {
+   "file": "sprites/env3_house_cottage.png",
+   "fw": 640,
+   "fh": 440,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ],
+   "dropZone": [
+    357,
+    0,
+    146,
+    26
+   ]
+  }
+ },
+ "env4": {
+  "env_deer": {
+   "file": "sprites/env_deer.png",
+   "fw": 260,
+   "fh": 260,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "env_doe_fawn": {
+   "file": "sprites/env_doe_fawn.png",
+   "fw": 300,
+   "fh": 250,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "env_rocks": {
+   "file": "sprites/env_rocks.png",
+   "fw": 240,
+   "fh": 180,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "env_log": {
+   "file": "sprites/env_log.png",
+   "fw": 260,
+   "fh": 150,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  },
+  "env_birches": {
+   "file": "sprites/env_birches.png",
+   "fw": 200,
+   "fh": 320,
+   "frames": 1,
+   "fps": 8,
+   "loop": true,
+   "pivot": [
+    0.5,
+    0.85
+   ]
+  }
+ }
 }

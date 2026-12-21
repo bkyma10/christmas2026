@@ -198,13 +198,14 @@ Supabase wired with graceful offline, real sprites via the manifest, synthesised
 
 ## The rig, and how the dog animates
 
-The combined rig sprite (`cast.sled_dog`) is a still: sleigh, couple and dog on one image, reins drawn to the harness. It is right for the title card and for look-dev, but a still cannot animate. In the game, build the rig from parts:
+The rig arrives **already composed and already animated**. `cast.sled_dog_run` is a 5 cell strip, 1121 x 571, 8fps: sleigh, couple, the dog cycling its gallop, and both reins drawn from her hands to the harness ring in every cell. Draw it as one sprite, `frame = floor(t * 8) % 5`, pivoted at `[0.2944, 1.0]`, the bottom centre of the runners, so the rig sits on the lane rather than hanging off its centre.
 
-- **Sleigh and couple:** one still sprite, with its own small bob.
-- **Dog:** the existing `cast.dog_run` five-frame loop, drawn in front of the sleigh on its own phase. Draw the two reins in code each frame from the driver's hand anchor to the harness anchor, so the connection holds while the dog cycles. Two quadratic curves, 4px, dark core plus a lighter highlight, is enough.
-- **Drop pose:** `cast.sled_dog_drop` is the throw frame, with an EMPTY hand. No present is baked into it: the present is a separate sprite released from his hand on the same frame, otherwise the asset shows two presents. Swap to the pose for about 0.4s around the release, then swap back. If the parts-based rig is built first, this becomes one extra pose for the couple rather than a second full rig.
+`cast.sled_dog_run_drop` is the same rig with the man mid throw, 1239 x 572, pivot `[0.314, 1.0]`. It is height matched to the run strip, so swapping to it cannot resize the characters: only his arm changes. Show it for about 300ms on tap, then swap back. His hand is empty in it on purpose, because the present is its own sprite released on the same frame.
 
-Anchors, from the source art: driver's hands at 0.72 and 0.80 of the sleigh width, 0.40 of its height; harness ring at 0.58 of the dog width, on the top edge of its back.
+`cast.sled_dog` is the same rig as a single still, for the title card.
+
+Do not composite the rig from `cast.dog_run` plus the sleigh unless you are deliberately re-authoring it. That route is what left the reins drifting off the harness between poses, and it is already solved in the baked strip.
+
 
 ## Clearance rules that make the game fair
 

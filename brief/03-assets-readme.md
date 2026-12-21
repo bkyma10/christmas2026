@@ -10,6 +10,8 @@ Everything KIMI needs. `manifest.json` is the contract.
 | `cast.dog_tumble` | 3 | 420 x 300 | 8 | no | hit reaction, last frame is a recovery stand |
 | `cast.sled_idle` | 1 | 560 x 340 | 8 | yes | single frame on purpose, see below |
 | `cast.couple_wave` | 4 | 480 x 380 | 8 | yes | ending only, the three of them waving |
+| `cast.sled_dog_run` | 5 | 1121 x 571 | 8 | yes | **the rig**: sleigh, couple, animated dog, reins baked. Draw this one |
+| `cast.sled_dog_run_drop` | 5 | 1239 x 572 | 8 | yes | same rig, man mid throw, height matched to the run strip |
 | `obstacles.drone` | 1 | 260 x 220 | 8 | yes | rotors spin in code |
 | `houses.house_a` to `house_d` | 1 | 640 x 580 | 8 | yes | four cottages, each with a `dropZone` |
 | `props.pine` | 1 | 340 x 440 | | | snowy pine |
@@ -155,9 +157,9 @@ Two things it now gets right that the earlier attempts did not:
 - **The base line is one number.** Every object stands on `GROUND` and the snow crest sits just above it, so nothing floats. An earlier pass had the crest below the bases and everything hovered.
 - **Chimney smoke is derived from each house's `dropZone`.** The smoke rises from the actual aiming point, drifts right so it never covers the opening, and is brightened for the night pass where a mid grey was invisible.
 
-## `cast.sled_dog`, the combined rig
+## `cast.sled_dog`, the still of the combined rig
 
-The separate sleigh and dog sprites left a visible gap where the reins ended in mid air, and the dog was too large next to the seated couple. `sprites/sled_dog.png` (708 x 319) is both on one asset:
+The separate sleigh and dog sprites left a visible gap where the reins ended in mid air, and the dog was too large next to the seated couple. `sprites/sled_dog.png` (1203 x 555) is both on one asset:
 
 - sleigh re-rendered with NO reins, so there is only one rope in the asset
 - dog scaled to 62 percent of the sleigh height, down from roughly 88 percent
@@ -167,4 +169,16 @@ The separate sleigh and dog sprites left a visible gap where the reins ended in 
 The dog's running pose has its paws tucked, which reads as bounce rather than floating as long as the game adds its own shadow under the rig. Use this instead of `sled_idle` plus a separate dog.
 
 Regenerate with `tools/build_rig.py` if either source sprite changes.
+
+## `cast.sled_dog_run`, the combined rig with the dog animated
+
+`sprites/sled_dog_run.png` is the same rig as one strip: **5 cells of 1121 x 571**, 8 fps, looping. Each cell has the sleigh, the couple, the dog in one frame of its gallop, and both reins already drawn from her hands to the harness ring. Nothing needs compositing in the game, and there is no way for the reins to drift off the harness.
+
+- **The frame rule is the usual one:** `floor(t * 8) % 5`.
+- **The pivot is `[0.2944, 1.0]`**, the bottom centre of the sleigh runners, not the centre of the cell. The dog sticks out to the right, so a 0.5 pivot would hang the rig wrong along the lane. Place it by the runners and the rig sits on the ground.
+- **All five dog cells share one crop box**, taken across the whole cycle, so the dog cannot slide or change size between frames. Only its legs, tail and head move. The source cells each had the dog in a different place inside its 420px box, which is what made an earlier attempt jitter.
+
+`sprites/sled_dog_run_drop.png` is the throw pose: **5 cells of 1239 x 572**, pivot `[0.314, 1.0]`. The throw art is drawn on a wider, shorter canvas, so it is matched by **height** to the run strip rather than by width. Swapping between the two therefore cannot resize the characters; only the man's arm changes. Swap to it for about 300ms when the player taps, then swap back.
+
+Both are baked at 2x the size the game draws them (the rig is about 660px wide on a 1920 screen), so they stay sharp on a phone. Regenerate with `tools/build_rig_sheet.py`, which composes them through the same code as the gameplay renderer.
 
