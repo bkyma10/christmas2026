@@ -86,6 +86,17 @@
     1.0
    ],
    "note": "same rig with the man mid throw. Height matched to sled_dog_run, so swapping to this for the throw cannot resize the characters. Swap for about 300ms on tap, then swap back"
+  },
+  "sled_dog_crash": {
+   "file": "sprites/crash_scene.png",
+   "fw": 1089,
+   "fh": 530,
+   "frames": 1,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "note": "the crash state: sled tipped, couple and dog thrown into the snow laughing. Single frame, drawn in place of sled_dog_run when the run ends, pivot is the bottom centre of the group"
   }
  },
  "obstacles": {
