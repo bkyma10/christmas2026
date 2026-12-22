@@ -89,14 +89,14 @@
   },
   "sled_dog_crash": {
    "file": "sprites/crash_scene.png",
-   "fw": 1089,
-   "fh": 530,
+   "fw": 1079,
+   "fh": 512,
    "frames": 1,
    "pivot": [
     0.5,
     1.0
    ],
-   "note": "the crash state: sled tipped, couple and dog thrown into the snow laughing. Single frame, drawn in place of sled_dog_run when the run ends, pivot is the bottom centre of the group"
+   "note": "the crash state: sled tipped on its side, the couple thrown into the snow laughing, dog sitting between them. Single frame, drawn in place of sled_dog_run when the run ends. Pivot is the bottom centre of the group. Colours are flattened to the sprite palette, so it sits with the rest of the art"
   }
  },
  "obstacles": {
