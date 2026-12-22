@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="rotate icon">
+<path id="Vector" d="M44 20H76C81.5228 20 86 24.4772 86 30V102C86 107.523 81.5228 112 76 112H44C38.4772 112 34 107.523 34 102V30C34 24.4772 38.4772 20 44 20Z" stroke-width="4" stroke="currentColor"/>
+<path id="Vector_2" d="M20 96C12 87 8 76 8 64C8 50 14 37 24 28" stroke-width="5" stroke-linecap="round" stroke="currentColor"/>
+<path id="Vector_3" d="M8 44L16 58L30 52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path id="Vector_4" d="M100 24C108 33 112 44 112 56C112 70 106 83 96 92" stroke-width="5" stroke-linecap="round" stroke="currentColor"/>
+<path id="Vector_5" d="M112 76L104 62L90 68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</svg>

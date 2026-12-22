@@ -181,6 +181,10 @@ Regenerate with `tools/build_rig.py` if either source sprite changes.
 
 `sprites/sled_dog_run_drop.png` is the throw pose: **5 cells of 1239 x 572**, pivot `[0.314, 1.0]`. The throw art is drawn on a wider, shorter canvas, so it is matched by **height** to the run strip rather than by width. Swapping between the two therefore cannot resize the characters; only the man's arm changes. Swap to it for about 300ms when the player taps, then swap back.
 
+## Icons
+
+`assets/icons/` holds every control icon drawn in the Figma file, as SVG, plus a 2x PNG of each. The manifest lists them under `ui` and every one is mapped to the screen and the button it belongs to in `icons/README.md` — read that before wiring the HUD, because two of them (`help`, `rotate`) are pictograms rather than controls and `mute` is a state, not an action.
+
 ## Audio
 
 `audio/theme.mp3` is the only music file: **100 seconds, 44.1 kHz stereo, 192 kbps, 2.3 MB**.

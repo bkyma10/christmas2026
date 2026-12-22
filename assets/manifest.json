@@ -562,5 +562,69 @@
    "loudness": "-19 LUFS, true peak -2.2 dBFS",
    "note": "background music. Fades in over the first two seconds and fades out at the end, so loop it with a 1.5-2s crossfade rather than a hard restart. SFX are synthesised in code, not in this folder"
   }
+ },
+ "ui": {
+  "icons": {
+   "sound": {
+    "file": "icons/svg/sound.svg",
+    "plate": "icons/svg/sound-plate.svg",
+    "png_2x": "icons/png/sound-plate@2x.png",
+    "viewBox": "0 0 36 36",
+    "plateViewBox": "0 0 128 128",
+    "size": "72 desktop / 44 mobile",
+    "use": "audio is on (state, not action). Title top right, game HUD bottom right, pause card sound button"
+   },
+   "mute": {
+    "file": "icons/svg/mute.svg",
+    "plate": "icons/svg/mute-plate.svg",
+    "png_2x": "icons/png/mute-plate@2x.png",
+    "viewBox": "0 0 36 36",
+    "plateViewBox": "0 0 128 128",
+    "size": "72 desktop / 44 mobile",
+    "use": "audio is muted. Same three places, swapped in place of sound"
+   },
+   "pause": {
+    "file": "icons/svg/pause.svg",
+    "plate": "icons/svg/pause-plate.svg",
+    "png_2x": "icons/png/pause-plate@2x.png",
+    "viewBox": "0 0 36 36",
+    "plateViewBox": "0 0 128 128",
+    "size": "72 desktop / 44 mobile",
+    "use": "pause the flight, opens the pause panel. Game HUD only"
+   },
+   "close": {
+    "file": "icons/svg/close.svg",
+    "plate": "icons/svg/close-plate.svg",
+    "png_2x": "icons/png/close-plate@2x.png",
+    "viewBox": "0 0 36 36",
+    "plateViewBox": "0 0 128 128",
+    "size": "72 desktop / 44 mobile",
+    "use": "close the How it works panel only"
+   },
+   "help": {
+    "file": "icons/svg/help.svg",
+    "plate": "icons/svg/help-plate.svg",
+    "png_2x": "icons/png/help-plate@2x.png",
+    "viewBox": "0 0 22 22",
+    "plateViewBox": "0 0 100 100",
+    "size": "44",
+    "use": "How it works button where it carries no words: mobile title, mobile rules panel"
+   },
+   "rotate": {
+    "file": "icons/svg/rotate.svg",
+    "viewBox": "0 0 120 120",
+    "size": "120",
+    "use": "decorative pictogram on the portrait blocker",
+    "note": "pictogram only, no plate: the glyph is the whole art"
+   },
+   "drag": {
+    "file": "icons/svg/drag.svg",
+    "viewBox": "0 0 56 56",
+    "size": "56",
+    "use": "drag anywhere to fly, first tile of the How it works panel",
+    "note": "pictogram only, no plate: the glyph is the whole art"
+   }
+  },
+  "note": "glyph SVGs are transparent and draw in currentColor; set color in CSS. Plate SVGs are the full Figma component. See assets/icons/README.md for the per-screen mapping"
  }
 }

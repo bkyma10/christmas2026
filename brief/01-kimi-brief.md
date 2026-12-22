@@ -228,6 +228,26 @@ Do not composite the rig from `cast.dog_run` plus the sleigh unless you are deli
 
 
 
+## Icons
+
+Every control icon is drawn and exported already. They live in `assets/icons/svg`, are registered in `assets/manifest.json` under `ui.icons`, and the per-screen mapping is written out in `assets/icons/README.md`. Do not redraw them, and do not pull them from an icon font.
+
+Each icon ships twice: `sound.svg` is the glyph alone, transparent, with `currentColor` fills so CSS `color` tints it; `sound-plate.svg` is the whole Figma component with the cream stitched plate for when you want the exact button skin.
+
+Which icon belongs to which control:
+
+- **sound** — audio is on. Title top right, game HUD bottom right, and the "Sound on" button on the pause card.
+- **mute** — audio is muted. Same three places, swapped in place of `sound` when toggled. The icon reports the state, so muted shows the crossed speaker, not the loud one.
+- **pause** — pause the flight. Game HUD only, bottom right, right of the sound toggle.
+- **close** — closes the how-to-play card, top right of that card, and nowhere else.
+- **help** — the how-to-play button where it has no room for words: the mobile title bar. On desktop that control is a text button, not this icon.
+- **rotate** — the "turn your phone upright" pictogram on the portrait blocker. Decorative, not a control.
+- **drag** — the drag-anywhere pictogram in the first tile of the how-to-play card. Also decorative. The other three tiles use the sprite PNGs, not icons.
+
+72 px on desktop, 44 px on mobile, and 44 is a floor: do not shrink a control below it at small window sizes. Size by width only. Idle HUD controls sit at 30 percent opacity until the first interaction; keep the icons at their own aspect and dim them with opacity rather than by tinting them grey.
+
+
+
 ## Clearance rules that make the game fair
 
 - **Drones hold their own lanes.** Nothing may enter the sled's flight band (roughly y 300 to 620 on a 1080 frame) closer than 180px laterally while approaching. In look-dev the drones sit above at y 150 and below at y 840, with lateral drift under 22px, so a hit is always the player's mistake.

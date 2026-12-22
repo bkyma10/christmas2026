@@ -132,7 +132,7 @@ Figma page **UI v3** in the same file. Seven frames, left to right: `00 Componen
 - `Button/Primary`: red, 100 tall, fully round, gold stitch, cream label 36. One per screen, always the forward action.
 - `Button/Secondary`: cream with a copper hairline and copper stitch, ink label. Pause only.
 - `Button/How it works`: small pill, 64 tall, top right of the title.
-- `Icon/Sound`, `Icon/Mute`, `Icon/Pause`, `Icon/Close`: 72 round. Same shape everywhere, which fixes the old pill-versus-circle mix.
+- `Icon/Sound`, `Icon/Mute`, `Icon/Pause`, `Icon/Close`: 72 round. Same shape everywhere, which fixes the old pill-versus-circle mix. Exported to `assets/icons/svg` as `sound`, `mute`, `pause`, `close` (`-plate.svg` is the one with the plate). The same set also exists as `help` (44, mobile only), `rotate` (portrait blocker pictogram) and `drag` (rules tile); `assets/icons/README.md` is the mapping.
 - `Chip/Presents`, `Chip/Best`: HUD, 88 tall, cream at 94 percent.
 - `Hint`: ink pill with cream text. The one dark element, so it reads as information rather than something to press.
 - `Card/Paper`, `Slot/Empty|Focus|Filled`.
