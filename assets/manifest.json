@@ -553,5 +553,14 @@
     0.85
    ]
   }
+ },
+ "audio": {
+  "theme": {
+   "file": "audio/theme.mp3",
+   "duration_s": 100.0,
+   "loop": true,
+   "loudness": "-19 LUFS, true peak -2.2 dBFS",
+   "note": "background music. Fades in over the first two seconds and fades out at the end, so loop it with a 1.5-2s crossfade rather than a hard restart. SFX are synthesised in code, not in this folder"
+  }
  }
 }

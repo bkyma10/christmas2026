@@ -51,7 +51,18 @@ These numbers are a starting point, not sacred. Put every one in config and expo
 - Everything else local. No CDN fonts; ship fonts in `/assets/fonts`.
 - Target 60fps on a 2018 mid-range Android phone. Budget: one background canvas with parallax, one entity canvas, DOM for HUD and menus.
 - No autoplay audio. Start audio on the first tap on the title screen.
-- All strings and all numbers a human might change live in `src/config.js` or `src/content.js`.
+- All text and all numbers a human might change live in `src/config.js` or `src/content.js`.
+
+### Music
+
+There is one music bed: `assets/audio/theme.mp3`, 100 s, described in `assets/manifest.json` under `audio.theme` and in the asset readme.
+
+- Start it on that first tap on the title screen, at the level it is mastered at (-19 LUFS, peaks -2.2 dBFS). Do not add gain; it is already pulled down so it does not clip on phone speakers.
+- It fades in and fades out on its own, so do not hard-loop the element. Crossfade the tail into the head over about 1.5 s, or restart it 1.5 s early with the tail fading under the head. A hard restart drops to near silence and sounds like the track died.
+- Duck it under the SFX: about 60% while a bell, thud or chime is playing, back up within a second. The SFX are synthesised, so they are the loudest thing in the mix.
+- The existing Sound toggle and the M key mute music and SFX together. Pause pauses the music rather than muting it, so it resumes where it stopped.
+- On the crash and the results card the music keeps playing, quietly. Do not stop it: the greeting card reads as the ending of the flight, not a new screen.
+
 
 ## 6. Leaderboard
 
