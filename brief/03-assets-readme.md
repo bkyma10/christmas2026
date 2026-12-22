@@ -12,6 +12,7 @@ Everything KIMI needs. `manifest.json` is the contract.
 | `cast.couple_wave` | 4 | 480 x 380 | 8 | yes | ending only, the three of them waving |
 | `cast.sled_dog_run` | 5 | 1121 x 571 | 8 | yes | **the rig**: sleigh, couple, animated dog, reins baked. Draw this one |
 | `cast.sled_dog_run_drop` | 5 | 1239 x 572 | 8 | yes | same rig, man mid throw, height matched to the run strip |
+| `cast.sled_dog_crash` | 1 | 1079 x 512 | | | the crash state, drawn in place of the rig when the run ends |
 | `obstacles.drone` | 1 | 260 x 220 | 8 | yes | rotors spin in code |
 | `houses.house_a` to `house_d` | 1 | 640 x 580 | 8 | yes | four cottages, each with a `dropZone` |
 | `props.pine` | 1 | 340 x 440 | | | snowy pine |
@@ -180,5 +181,14 @@ Regenerate with `tools/build_rig.py` if either source sprite changes.
 
 `sprites/sled_dog_run_drop.png` is the throw pose: **5 cells of 1239 x 572**, pivot `[0.314, 1.0]`. The throw art is drawn on a wider, shorter canvas, so it is matched by **height** to the run strip rather than by width. Swapping between the two therefore cannot resize the characters; only the man's arm changes. Swap to it for about 300ms when the player taps, then swap back.
 
-Both are baked at 2x the size the game draws them (the rig is about 660px wide on a 1920 screen), so they stay sharp on a phone. Regenerate with `tools/build_rig_sheet.py`, which composes them through the same code as the gameplay renderer.
+## `cast.sled_dog_crash`, the crash state
+
+`cast.sled_dog_crash` is the crash: one frame, **1079 x 512**, pivot `[0.5, 1.0]`, no animation. The sled lies on its side with the runners up and the lights still on, the sack spilled with two presents, the man and the woman flat on their backs laughing with snow clumps on their suits and in their hair, and the dog sitting between them with the antler headband askew and its tongue out.
+
+- **Draw it instead of the rig** for the moment the run ends: the instant the player touches a bird or a drone, and keep it on screen through the results card. Do not cross-fade it with the rig; cut on the hit frame, which is what a crash looks like.
+- **The pivot is the bottom centre of the group**, not of the sled, so the whole pile sits on the ground line the rig was using. Draw the rig and this sprite at the same y before swapping or the snow will jump.
+- **It is a still on purpose.** If you want movement on the results screen, animate the camera or the snow behind it, not the sprite.
+- Colours are flattened to the same small palette as the rig so the two sit together.
+
+The two rig strips are baked at 2x the size the game draws them (the rig is about 660px wide on a 1920 screen), so they stay sharp on a phone. Regenerate with `tools/build_rig_sheet.py`, which composes them through the same code as the gameplay renderer.
 

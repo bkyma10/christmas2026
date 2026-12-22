@@ -206,6 +206,16 @@ The rig arrives **already composed and already animated**. `cast.sled_dog_run` i
 
 Do not composite the rig from `cast.dog_run` plus the sleigh unless you are deliberately re-authoring it. That route is what left the reins drifting off the harness between poses, and it is already solved in the baked strip.
 
+## The crash state
+
+`cast.sled_dog_crash` is one frame, 1079 x 512, pivot `[0.5, 1.0]`: the sled on its side, the sack spilled, the couple flat on their backs laughing, the dog sitting between them with its tongue out. All of them in the snow, so it reads as the end of the flight rather than a bug.
+
+- Swap the rig out for this sprite on the frame the player is hit, and keep it up behind the results card. Cut, do not fade: a crash is sudden, and a cross-fade reads as a glitch.
+- Its pivot is the bottom centre of the whole group, so draw it at the same ground line the rig was using and the characters will not jump between the swap.
+- It is a still. If the results screen feels dead, move the camera or the snowfall behind it, not the sprite.
+- The bird and drone hits both end the run, so both should land on this sprite; the dog's tumble strip is for the earlier glance-off hits if you keep any.
+
+
 
 ## Clearance rules that make the game fair
 
