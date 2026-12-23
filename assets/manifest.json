@@ -37,17 +37,19 @@
    ]
   },
   "couple_wave": {
-   "file": "sprites/couple_wave.png",
-   "fw": 480,
-   "fh": 380,
-   "frames": 16,
-   "fps": 12,
+   "file": "sprites/couple_wave.webp",
+   "kind": "animated webp (alpha)",
+   "fw": 364,
+   "fh": 410,
+   "frames": 61,
+   "fps": 15,
    "loop": true,
    "pivot": [
     0.5,
-    0.85
+    1.0
    ],
-   "note": "results card only. One master drawing, 16 frames; only the raised arms and the dog's mouth move, so the bodies cannot jitter."
+   "master": "sprites/raw/couple_wave_master.mp4",
+   "note": "results card only. Generated as video from the art, then cut out; transparent, all three of them waving. Do not add scale, bob or sway."
   },
   "sled_dog": {
    "file": "sprites/sled_dog.png",

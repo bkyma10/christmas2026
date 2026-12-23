@@ -52,7 +52,7 @@ A dimmed game frame at 55 percent with a centred card, 640 x 420:
 
 This is the screen that matters, so it gets the most space. Order top to bottom:
 
-1. **Greeting first, written to whoever is playing, not to one person,** so the page can be sent to friends as well. The three of them waving (`couple_wave`, 16 frames at 12 fps, a 1.33 second loop) then **"Merry Christmas and Happy New Year!"** as the largest line, the one sentence from `content.js` under it, and the signature **"Brendan, Sharon and Iri"**. This is the gift; the tally is secondary and sits below.
+1. **Greeting first, written to whoever is playing, not to one person,** so the page can be sent to friends as well. The three of them waving (`couple_wave`, an animated WebP, 4.04 second loop) then **"Merry Christmas and Happy New Year!"** as the largest line, the one sentence from `content.js` under it, and the signature **"Brendan, Sharon and Iri"**. This is the gift; the tally is secondary and sits below.
 2. **The line above the tally:** "The reindeer need a breather." Never "game over".
 3. **Tally block:** presents delivered, one number, 96px gold, centred, with a subtle count-up animation on entry. There are no points and no second figure.
 4. **Initials entry:** three slots, 96 x 120 each, 16px apart, uppercase. The middle one focused on arrival. Works with the keyboard and with an on-screen keypad for phones.

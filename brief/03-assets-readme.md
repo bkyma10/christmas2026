@@ -9,7 +9,7 @@ Everything KIMI needs. `manifest.json` is the contract.
 | `cast.dog_run` | 5 | 420 x 300 | 8 | yes | the main loop, gallop cycle |
 | `cast.dog_tumble` | 3 | 420 x 300 | 8 | no | hit reaction, last frame is a recovery stand |
 | `cast.sled_idle` | 1 | 560 x 340 | 8 | yes | single frame on purpose, see below |
-| `cast.couple_wave` | 16 | 480 x 380 | 12 | yes | results card only, the three of them waving |
+| `cast.couple_wave` | 61 | 364 x 410 | 15 | yes | results card only, the three of them waving (animated WebP) |
 | `cast.sled_dog_run` | 5 | 1121 x 571 | 8 | yes | **the rig**: sleigh, couple, animated dog, reins baked. Draw this one |
 | `cast.sled_dog_run_drop` | 5 | 1239 x 572 | 8 | yes | same rig, man mid throw, height matched to the run strip |
 | `cast.sled_dog_crash` | 1 | 1079 x 512 | | | the crash state, drawn in place of the rig when the run ends |
@@ -41,16 +41,25 @@ Everything KIMI needs. `manifest.json` is the contract.
 
 **Presents** are drawn at 150px and scaled down for flight. Drop one, let it fall, swap it for the puff effect on a chimney hit.
 
-## The waving strip on the results card
+## The waving clip on the results card
 
-`cast.couple_wave` is 16 frames of 480 x 380 at 12 fps. It is not four generated drawings any more: it is one master frame, bent in code by `tools/wave_rig.py`.
+`cast.couple_wave` is an **animated WebP with alpha**: 364 x 410, 61 frames at 15 fps, a 4.04 second loop, 1.57 MB. It shows the three of them waving, cut out so it drops straight onto the card with no background of its own.
 
-Only two things move, and both are driven from that one master:
+It is made, not drawn. The still is generated as a 4 second clip (FLORA, Seedance image-to-video, 480p, 4s, about $0.13 a go), then `tools/cutout_video.py` keys the background off and writes the sequence, the atlas and a preview.
 
-- each raised arm, rotated a few degrees about its shoulder through a displacement field, so the sleeve stays attached to the body and the shoulder never separates or doubles
-- the dog's mouth, drawn open and closed in the master's own palette from a fixed hinge, so it cannot wander between frames
+Three things that were learned the hard way and are now baked into the script:
 
-The bodies are literally the same pixels in all 16 frames, so the characters cannot jitter, drift or change expression. If the wave ever needs to be stronger, slower or a different pose, change the numbers at the top of `wave_rig.py` and re-run it rather than generating new art: generation is what produced the drifting frames in the first place.
+- **Generate on a flat chroma green background, not cream.** Keying the cream card colour left a halo and ate the white fur trim. Green keys cleanly with a one pixel choke and a despill. The prompt must ask for no ground, no shadow and no gradient.
+- **Crop to the widest frame in the clip, not the typical one.** A median crop shaved the fingertips off on the two frames where the arms swing out.
+- **Cut the loop on matching poses.** The clip is not periodic, so the script picks the pair of frames that match best about four seconds apart and starts the loop there; a straight wrap begs for a visible snap. `--fps 15` is the shipping rate: 24 fps costs another 400 KB for no visible gain.
+
+The master clip is kept at `sprites/raw/couple_wave_master.mp4` so the cutout can be re-run without paying for another generation. Re-run with:
+
+```
+python tools/cutout_video.py assets/sprites/raw/couple_wave_master.mp4 /tmp/wave_out
+```
+
+Browser support: animated WebP with alpha plays in Chrome, Firefox, Safari 14+ and every current mobile browser. No fallback is shipped. If one is ever needed, the first frame works as a still.
 
 **Birds are retired.** The sprite still exists as `sprites/bird.png` but it is not in the manifest and must never be spawned. The obstacles are the drone and the six flyers listed in the clips table above.
 
