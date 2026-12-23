@@ -9,7 +9,7 @@ Everything KIMI needs. `manifest.json` is the contract.
 | `cast.dog_run` | 5 | 420 x 300 | 8 | yes | the main loop, gallop cycle |
 | `cast.dog_tumble` | 3 | 420 x 300 | 8 | no | hit reaction, last frame is a recovery stand |
 | `cast.sled_idle` | 1 | 560 x 340 | 8 | yes | single frame on purpose, see below |
-| `cast.couple_wave` | 4 | 480 x 380 | 8 | yes | ending only, the three of them waving |
+| `cast.couple_wave` | 16 | 480 x 380 | 12 | yes | results card only, the three of them waving |
 | `cast.sled_dog_run` | 5 | 1121 x 571 | 8 | yes | **the rig**: sleigh, couple, animated dog, reins baked. Draw this one |
 | `cast.sled_dog_run_drop` | 5 | 1239 x 572 | 8 | yes | same rig, man mid throw, height matched to the run strip |
 | `cast.sled_dog_crash` | 1 | 1079 x 512 | | | the crash state, drawn in place of the rig when the run ends |
@@ -40,6 +40,17 @@ Everything KIMI needs. `manifest.json` is the contract.
 **The star is a single frame on purpose.** Do not ask for rotation frames. Spin it in code: animate `scaleX` from 1 to minus 1 and back over 1.2 seconds and it reads as a coin spin, which is the classic and costs nothing. Add a soft glow sprite behind it and a 4px vertical bob.
 
 **Presents** are drawn at 150px and scaled down for flight. Drop one, let it fall, swap it for the puff effect on a chimney hit.
+
+## The waving strip on the results card
+
+`cast.couple_wave` is 16 frames of 480 x 380 at 12 fps. It is not four generated drawings any more: it is one master frame, bent in code by `tools/wave_rig.py`.
+
+Only two things move, and both are driven from that one master:
+
+- each raised arm, rotated a few degrees about its shoulder through a displacement field, so the sleeve stays attached to the body and the shoulder never separates or doubles
+- the dog's mouth, drawn open and closed in the master's own palette from a fixed hinge, so it cannot wander between frames
+
+The bodies are literally the same pixels in all 16 frames, so the characters cannot jitter, drift or change expression. If the wave ever needs to be stronger, slower or a different pose, change the numbers at the top of `wave_rig.py` and re-run it rather than generating new art: generation is what produced the drifting frames in the first place.
 
 **Birds are retired.** The sprite still exists as `sprites/bird.png` but it is not in the manifest and must never be spawned. The obstacles are the drone and the six flyers listed in the clips table above.
 

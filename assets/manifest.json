@@ -40,13 +40,14 @@
    "file": "sprites/couple_wave.png",
    "fw": 480,
    "fh": 380,
-   "frames": 4,
-   "fps": 8,
+   "frames": 16,
+   "fps": 12,
    "loop": true,
    "pivot": [
     0.5,
     0.85
-   ]
+   ],
+   "note": "results card only. One master drawing, 16 frames; only the raised arms and the dog's mouth move, so the bodies cannot jitter."
   },
   "sled_dog": {
    "file": "sprites/sled_dog.png",
