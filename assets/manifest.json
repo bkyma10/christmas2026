@@ -110,7 +110,8 @@
    "pivot": [
     0.5,
     0.5
-   ]
+   ],
+   "appears_at": 6
   },
   "drone_b": {
    "file": "sprites/drone_b.png",
@@ -123,6 +124,96 @@
     0.5,
     0.85
    ]
+  },
+  "eve": {
+   "file": "sprites/obst_eve.png",
+   "fw": 320,
+   "fh": 370,
+   "frames": 1,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "hitbox": 0.58,
+   "appears_at": 25,
+   "nominal_speed": 560,
+   "note": "hovering white robot, drifts slowly in its lane"
+  },
+  "buzz": {
+   "file": "sprites/obst_buzz.png",
+   "fw": 265,
+   "fh": 254,
+   "frames": 1,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "hitbox": 0.6,
+   "appears_at": 45,
+   "nominal_speed": 300,
+   "note": "fast straight flier, adds 120px/s to the world speed"
+  },
+  "carpet": {
+   "file": "sprites/obst_carpet.png",
+   "fw": 285,
+   "fh": 235,
+   "frames": 1,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "hitbox": 0.8,
+   "appears_at": 70,
+   "nominal_speed": 260,
+   "note": "slow and wide, occupies two lanes; the big hitbox is forgiving at 0.80"
+  },
+  "catbus": {
+   "file": "sprites/obst_catbus.png",
+   "fw": 460,
+   "fh": 264,
+   "frames": 1,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "hitbox": 0.78,
+   "appears_at": 95,
+   "nominal_speed": 320,
+   "note": "large and quick, needs a 1.2s telegraph"
+  },
+  "nimbus": {
+   "file": "sprites/obst_nimbus.png",
+   "fw": 460,
+   "fh": 525,
+   "frames": 1,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "hitbox": 0.62,
+   "appears_at": null,
+   "nominal_speed": 380,
+   "note": "weaves up and down on a sine path, 40px amplitude"
+  },
+  "ufo": {
+   "file": "sprites/obst_ufo.png",
+   "fw": 520,
+   "fh": 299,
+   "frames": 1,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "hitbox": 0.7,
+   "appears_at": 115,
+   "nominal_speed": 440,
+   "note": "rare, crosses from the top, beams houses in the top tier"
   }
  },
  "houses": {
@@ -247,6 +338,17 @@
     0.5,
     0.85
    ]
+  },
+  "balloons": {
+   "file": "sprites/prop_balloons.png",
+   "fw": 403,
+   "fh": 750,
+   "frames": 1,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "note": "released from a house in the top difficulty tier; cosmetic, rises and drifts left, no collision"
   }
  },
  "background": {

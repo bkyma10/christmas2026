@@ -248,6 +248,20 @@ Which icon belongs to which control:
 
 
 
+## Difficulty and the obstacle ramp
+
+The run has no fixed length: it ends when the sled is hit, and it is capped at 120 seconds. Target a **30 second median** and a ceiling a good player can reach in **60 to 120 seconds**. The full specification, with the phase table, fairness rules, hitboxes, draw sizes and tuning procedure, is `brief/04-difficulty.md`. Read it before touching the spawner; the numbers are there so nobody has to invent them.
+
+In short:
+
+- **Phases by elapsed time.** 0-6s nothing (the player is learning that presents drop straight down). 6-25s drones only. 25-45s add EVE. 45-70s add Buzz. 70-95s add the carpet. 95-115s add the catbus. 115-120s add the UFO.
+- **Weights and gaps per phase** are in the table in 04. The gap tightens from 3.0s to 1.5s across the six phases and the world speed climbs 340 to 620 px/s. Change one thing at a time when tuning.
+- **Every obstacle faces left.** They travel right to left toward a sled coming from the left.
+- **Every flying obstacle ends the run.** Birds are the exception: they only cost 10 points. That is the whole difficulty budget, so hitboxes are forgiving fractions of each sprite, listed per obstacle in 04.
+- **The new obstacles are all in the manifest** under `obstacles` with `appears_at`, `hitbox` and `nominal_speed`, and the balloon prop is `props.balloons`.
+- **Two late flourishes, both cosmetic:** the UFO beams a house and lifts it away in the last phase, and from phase 5 a house can release the balloon cluster as it leaves. Neither can hurt the player.
+- **All of it lives in one `difficulty` object in `src/config.js`**, the RNG is seeded per run so a spawn pattern can be reproduced, and a `D` key debug overlay shows phase, elapsed, speed and next spawn. Tune by measuring run lengths, not by feel.
+
 ## Clearance rules that make the game fair
 
 - **Drones hold their own lanes.** Nothing may enter the sled's flight band (roughly y 300 to 620 on a 1080 frame) closer than 180px laterally while approaching. In look-dev the drones sit above at y 150 and below at y 840, with lateral drift under 22px, so a hit is always the player's mistake.

@@ -14,6 +14,13 @@ Everything KIMI needs. `manifest.json` is the contract.
 | `cast.sled_dog_run_drop` | 5 | 1239 x 572 | 8 | yes | same rig, man mid throw, height matched to the run strip |
 | `cast.sled_dog_crash` | 1 | 1079 x 512 | | | the crash state, drawn in place of the rig when the run ends |
 | `obstacles.drone` | 1 | 260 x 220 | 8 | yes | rotors spin in code |
+| `obstacles.eve` | 1 | 320 x 370 | | | from 25 s |
+| `obstacles.buzz` | 1 | 265 x 254 | | | from 45 s |
+| `obstacles.carpet` | 1 | 285 x 235 | | | from 70 s, wide and slow |
+| `obstacles.catbus` | 1 | 460 x 264 | | | from 95 s |
+| `obstacles.nimbus` | 1 | 460 x 525 | | | from 95 s, weaves |
+| `obstacles.ufo` | 1 | 520 x 299 | | | from 115 s, beams houses |
+| `props.balloons` | 1 | 403 x 750 | | | released by a house in the top tier |
 | `houses.house_a` to `house_d` | 1 | 640 x 580 | 8 | yes | four cottages, each with a `dropZone` |
 | `props.pine` | 1 | 340 x 440 | | | snowy pine |
 | `props.fence` | 1 | 520 x 180 | | | tileable fence run |
