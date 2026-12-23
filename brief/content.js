@@ -9,12 +9,12 @@ export const CONTENT = {
   startButton: "Start flying",
 
   // Title screen rules. Four lines, icon plus one short sentence.
-  // Order matters: fly, then score, then the power-up, then the danger.
+  // Order matters: fly, then the tally, then the power-up, then the danger.
   howTo: {
     title: "How it works",
     rules: [
       "Drag anywhere to fly. Tap to drop a present.",
-      "Land presents in chimneys. 20 points each.",
+      "Land presents in chimneys. One each.",
       "Grab a star for 5 seconds of protection.",
       "Touch a drone and the flight ends.",
     ],
@@ -36,18 +36,17 @@ export const CONTENT = {
     best: "Best",
   },
 
-  // The end card. This is the gift; the score is secondary.
+  // The end card. This is the gift; the tally is secondary.
   results: {
     body: "Our little family, flying over the rooftops. Thank you for being part of our year.",
     closing: "Merry Christmas and Happy New Year!",
     signature: "Brendan, Sharon and Iri",
     breather: "The reindeer need a breather.",
     presentsLabel: "Presents delivered",
-    pointsLabel: "Points",
     initialsPrompt: "Enter your initials",
     initialsHint: "Three letters, so the leaderboard knows who just flew",
     newBest: "That is a new best. Of course it is.",
-    offline: "Scores are offline for now",
+    offline: "The leaderboard is offline for now",
     again: "Fly again",
   },
 

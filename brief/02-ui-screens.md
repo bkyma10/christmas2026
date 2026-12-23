@@ -9,7 +9,7 @@ Design frame: **1920 x 1080**. Build every screen at that size. The game letterb
 Same 14 colours as the art, from `tools/palette.txt`. Two rules on top of it:
 
 - Text is `#FDF8F0` on dark, `#22303F` on light. Never grey text.
-- Score numbers use the warm gold `#E8C15A`. It is the only place gold is used in UI, so the number reads instantly.
+- The tally uses gold `#E8C15A`. It is the only place gold is used in UI, so the number reads instantly.
 
 Type: one display face for the logo and headings, one clean sans for numbers and body. If not decided, use the same family at two weights; the game ships its own fonts, so nothing comes from a CDN.
 
@@ -21,12 +21,12 @@ Type: one display face for the logo and headings, one clean sans for numbers and
 - Logo lockup top centre, two lines: **Sled & Dog**, then **"A little Christmas flight from our family to yours"** under it. Both from `content.js`, never hardcoded.
 - Primary button, centred under the logo, 480 x 96, label **"Start flying"**.
 - Sound toggle bottom right, 64 x 64, icon only.
-- Top five scores, bottom left, small, five rows of dashes when empty.
+- Top five flights by presents delivered, bottom left, small, five rows of dashes when empty.
 
 **Rules block, right third of the screen.** This one has to work, because a single drone now ends the run and a player who does not know that will feel cheated. Small heading **"How it works"**, then four rows, each an icon plus one short sentence, left aligned, 28px, 96px of vertical space per row:
 
 1. a hand or arrow mark: **"Drag anywhere to fly. Tap to drop a present."**
-2. a chimney mark with a present going in: **"Land presents in chimneys. 20 points each."**
+2. a chimney mark with a present going in: **"Land presents in chimneys. One each."**
 3. a star mark: **"Grab a star for 5 seconds of protection."**
 4. a drone mark: **"Touch a drone and the flight ends."**
 
@@ -37,7 +37,7 @@ Sled and dog on the left, rules on the right, logo and button centred between th
 Nothing but what changes:
 
 - Top left: present icon, then the count delivered, 48px gold.
-- Top right: "Best" label small, then the best score, 32px.
+- Top right: "Best" label small, then the best tally, 32px.
 - Bottom right: mute and pause, 64 x 64 each, 12px gap, 30 percent opacity until first interaction.
 - Immunity, when active: a gold ring around the sled, plus a shrinking arc showing the five seconds. Not a bar at the top of the screen; keep the eye on the sled.
 
@@ -52,19 +52,19 @@ A dimmed game frame at 55 percent with a centred card, 640 x 420:
 
 This is the screen that matters, so it gets the most space. Order top to bottom:
 
-1. **Greeting first, written to whoever is playing, not to one person,** so the page can be sent to friends as well. The three of them waving (`couple_wave`), then **"Merry Christmas and Happy New Year!"** as the largest line, the one sentence from `content.js` under it, and the signature **"Brendan, Sharon and Iri"**. This is the gift; the score is secondary and sits below.
-2. **The line above the score:** "The reindeer need a breather." Never "game over".
-3. **Score block:** presents delivered and points, 96px gold, centred, with a subtle count-up animation on entry.
+1. **Greeting first, written to whoever is playing, not to one person,** so the page can be sent to friends as well. The three of them waving (`couple_wave`), then **"Merry Christmas and Happy New Year!"** as the largest line, the one sentence from `content.js` under it, and the signature **"Brendan, Sharon and Iri"**. This is the gift; the tally is secondary and sits below.
+2. **The line above the tally:** "The reindeer need a breather." Never "game over".
+3. **Tally block:** presents delivered, one number, 96px gold, centred, with a subtle count-up animation on entry. There are no points and no second figure.
 4. **Initials entry:** three slots, 96 x 120 each, 16px apart, uppercase. The middle one focused on arrival. Works with the keyboard and with an on-screen keypad for phones.
-5. **Top five:** five rows, `initials` left, `score` right, the player's fresh entry highlighted in gold. Dashes for empty slots.
+5. **Top five:** five rows, `initials` left, presents right, the player's fresh entry highlighted in gold. Dashes for empty slots.
 6. **"Fly again"**, primary, 420 x 96, centred, at the bottom. One button only.
 
 State details that are easy to forget:
 
-- Score service offline: board area shows "Scores are offline for now" in 24px, greyed, layout unchanged so nothing jumps.
-- New personal best: one extra line above the score, gold.
+- Leaderboard offline: board area shows "Scores are offline for now" in 24px, greyed, layout unchanged so nothing jumps.
+- New personal best (most presents): one extra line above the tally, gold.
 - Initials already used: allowed, no warnings.
-- Score of zero: still allowed, the run happened.
+- A run with no presents still gets its card; it just is not submitted to the board.
 
 ## In-run hints, first run only
 
@@ -102,7 +102,7 @@ File `mSaUbQ9DwaAdKkflN05ZPl`, page 1, four frames side by side at y=80, each 19
 - `01 Title` (7:2) - logo, subtitle, Start, cream rules panel right (1210..1800, 392..844), leaderboard plate below it, sled and dog bottom left, sound toggle top right.
 - `game` (no frame of its own yet) — HUD states live on frame `02 Game HUD` (4:59).
 - `03 Pause` (4:105) - dimmed scene at 55 percent night, cream dialog 640x420.
-- `04 Results` (7:58) - waving group at top, greeting set as two lines, signature, breather line in red, score in copper, initials, Fly again, leaderboard plate right.
+- `04 Results` (7:58) - waving group at top, greeting set as two lines, signature, breather line in red, tally in copper, initials, Fly again, leaderboard plate right.
 
 Tokens built in the file: `Colour` collection (13 palette colours, bound to fills and text) and `Radius` (12/20/28/44). Text styles: `Display/Hero`, `Display/H1` to `H3` in Fraunces SemiBold, `Body/L/M/S` and `Button` in Nunito, `Number/Hero`, `Number/M`, `Label/Caps`, `Signoff`.
 
@@ -143,10 +143,10 @@ Figma page **UI v3** in the same file. Seven frames, left to right: `00 Componen
 - **HUD.** Presents top left, Best top right, sound and pause bottom right, the first-run hint bottom centre. Nothing else.
 - **Star protection.** A gold arc on a pale track around the sled drains clockwise from twelve o'clock over 5 s. A `Safe 3s` tag sits on the top of the ring where the arc starts.
 - **Pause.** Card with heading, an italic line ("Iri is catching her breath"), Resume as primary, Restart and Sound as two equal secondaries.
-- **Results** is a folded card. The left page is the greeting: the three waving, "Merry Christmas / and Happy New Year!", the line, and the signature in red italic. The right page is the run: the breather line, presents and points, initials, top five with your row in gold. **Fly again sits under the card**, not on it, so the card stays a card.
+- **Results** is a folded card. The left page is the greeting: the three waving, "Merry Christmas / and Happy New Year!", the line, and the signature in red italic. The right page is the run: the breather line, the presents tally, initials, top five with your row in gold. **Fly again sits under the card**, not on it, so the card stays a card.
 
 **Changes from the older spec:**
-- Score numbers are **copper on cream**, not gold. Gold text on cream fails contrast, so gold is kept for the star, the shield and your leaderboard row.
+- The tally is **copper on cream**, not gold. Gold text on cream fails contrast, so gold is kept for the star, the shield and your leaderboard row.
 - The first initials slot takes focus on arrival (the old note said the middle one).
 - Copy changes are already in `content.js`: the title, the lowercase italic subtitle, the 14 s hint ("Drop when a chimney is right below you", because drops now fall straight down), the pause line, `hud.shield`, and Sound on / Sound off.
 
@@ -168,7 +168,7 @@ Eight frames at 1x CSS pixels: `00 Components`, `01m Title`, `01am How it works`
 - **Tap targets are 44 minimum.** Round buttons 44, initials slots 44 x 48, secondary buttons 120 x 42, primary 300 x 56.
 - **20px edge margin**, then add `env(safe-area-inset-left/right/bottom)` at runtime. The hint pill sits at `bottom: 20 + inset`, clear of the home bar.
 - **The HUD caption shortens to DELIVERED**, because "PRESENTS DELIVERED" will not fit beside the count at 10px.
-- **Results drop to the top three** rows and put the greeting and the score side by side, so nothing needs scrolling. The 660px-wide single column version does not fit 390px of height.
+- **Results drop to the top three** rows and put the greeting and the tally side by side, so nothing needs scrolling. The 660px-wide single column version does not fit 390px of height.
 - The music toggle appears once on the pause card and once in the hold-to-rotate screen, never twice on screen at the same time.
 
 **Build instruction, and this is the important one.** Draw the game world at 1920x1080 and scale it, but draw the UI in its own layer at device CSS pixels using these mobile numbers. Scaling one bitmap puts the type at 6px; two layers keep the world cheap and the interface readable. Same rule for the HUD hit areas: they are DOM or canvas overlays measured in CSS pixels, not world units.

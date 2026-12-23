@@ -11,9 +11,9 @@ The run has no fixed length. It ends when the sled hits something, and it is cap
 
 So the median run should feel short and the ceiling should feel reachable. If a first-timer is dying in 4 seconds, phase 1 is too hard. If nobody ever passes 45 seconds, the top phases are arriving too fast.
 
-## What ends a run, and what only costs points
+## What ends a run
 
-- **Birds** cost 10 points. They do not end the run.
+- **Nothing costs points, because there are none.** The only number the game keeps is gifts delivered: one present through a chimney is one. Birds were cut and must never spawn.
 - **Every flying obstacle below ends the run** on contact: drone, EVE, Buzz, the carpet, the catbus, the nimbus, and the UFO body. That is the whole difficulty budget: one mistake is the end, so hitboxes are forgiving (below).
 - On the hit frame, swap the rig for `cast.sled_dog_crash` and run the results card. No death animation, no respawn.
 
@@ -78,7 +78,7 @@ The sprites are authored larger than they are drawn. On a 1920x1080 logical fram
 Both are cosmetic, both are in the top phases only, and neither can hurt the player.
 
 - **UFO beams a house (phase 6).** When a UFO spawns, it picks a house 600 to 900 px ahead. After 0.6 s it draws a soft cone down to that house, the house lifts 120 px over 1.2 s while fading, and the house stops being a drop target for its pass. The UFO then flies on. The beam is drawn in code as a translucent trapezoid, warm white, 18 percent opacity, with a soft edge: do not generate it as art.
-- **A house releases balloons (phase 5 and up).** Each house that scrolls past has a 15 percent chance to release `props.balloons` after it leaves the drop window. The balloons rise at 60 px/s while drifting left at world speed, and are gone once off screen. They are scenery: no collision, no points.
+- **A house releases balloons (phase 5 and up).** Each house that scrolls past has a 15 percent chance to release `props.balloons` after it leaves the drop window. The balloons rise at 60 px/s while drifting left at world speed, and are gone once off screen. They are scenery: no collision, no score.
 
 ## How to know the tuning is right
 

@@ -41,7 +41,7 @@ Everything KIMI needs. `manifest.json` is the contract.
 
 **Presents** are drawn at 150px and scaled down for flight. Drop one, let it fall, swap it for the puff effect on a chimney hit.
 
-**Birds are retired.** The sprite still exists as `sprites/bird.png` but it is not in the manifest and must not be spawned. Drones are the only obstacle: one rule, one thing to learn.
+**Birds are retired.** The sprite still exists as `sprites/bird.png` but it is not in the manifest and must never be spawned. The obstacles are the drone and the six flyers listed in the clips table above.
 
 **Drones need motion, not frames.** Two colourways exist so the village has variety. For rotors, draw the drone then overlay a semi-transparent disc on each rotor arm rotating at a different speed. Better than sprite frames and free.
 
@@ -205,7 +205,7 @@ Regenerate with `tools/build_rig.py` if either source sprite changes.
 
 `cast.sled_dog_crash` is the crash: one frame, **1079 x 512**, pivot `[0.5, 1.0]`, no animation. The sled lies on its side with the runners up and the lights still on, the sack spilled with two presents, the man and the woman flat on their backs laughing with snow clumps on their suits and in their hair, and the dog sitting between them with the antler headband askew and its tongue out.
 
-- **Draw it instead of the rig** for the moment the run ends: the instant the player touches a bird or a drone, and keep it on screen through the results card. Do not cross-fade it with the rig; cut on the hit frame, which is what a crash looks like.
+- **Draw it instead of the rig** for the moment the run ends: the instant the player touches any obstacle, and keep it on screen through the results card. Do not cross-fade it with the rig; cut on the hit frame, which is what a crash looks like.
 - **The pivot is the bottom centre of the group**, not of the sled, so the whole pile sits on the ground line the rig was using. Draw the rig and this sprite at the same y before swapping or the snow will jump.
 - **It is a still on purpose.** If you want movement on the results screen, animate the camera or the snow behind it, not the sprite.
 - Colours are flattened to the same small palette as the rig so the two sit together.

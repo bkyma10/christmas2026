@@ -6,15 +6,15 @@ Companion docs: `content.js` (every string, settled), `plan-v4-survival.md` (the
 
 ## 1. The game in one paragraph
 
-Two of us ride a wooden sleigh pulled by our dog, who is wearing reindeer antlers. The village scrolls past beneath us and we drop presents down chimneys. Every present is 20 points and the only score. Drones arrive and multiply the longer we last, and one hit ends the run, unless a star is glowing: stars give five seconds of immunity. The run ends in a soft tumble, never a failure screen, then the Christmas greeting appears with the three of us waving. The player enters three initials and sees the top five scores from everyone who has played. The tone is warm, gentle, slightly silly.
+Two of us ride a wooden sleigh pulled by our dog, who is wearing reindeer antlers. The village scrolls past beneath us and we drop presents down chimneys. Every present that lands in a chimney counts one, and that tally is the only number in the game. There is no points scale beyond it. Obstacles arrive and multiply the longer we last, and one hit ends the run, unless a star is glowing: stars give five seconds of immunity. The run ends in a soft tumble, never a failure screen, then the Christmas greeting appears with the three of us waving. The player enters three initials and sees the top five flights from everyone who has played. The tone is warm, gentle, slightly silly.
 
 ## 2. Rules
 
 - **No timer. The run is endless and ends only on a hit.**
-- **Score = 20 points per present delivered into a chimney.** Nothing else scores.
-- **Stars:** 5 seconds of immunity. Picking one up while immune refreshes the five seconds, never stacks them.
-- **Hit by a drone:** the run ends. Tumbling sleigh, dog shakes itself off, screen eases to the end card.
-- **Birds do not exist in this build.** They were cut. The `bird.png` sprite stays in the manifest but must not be spawned.
+- **Scoring is one for one.** A present through a chimney is +1. Nothing else counts: stars, near misses, distance and time are worth nothing, and there is no multiplier anywhere. Nothing in the UI, the code or the database carries a points total.
+- **Stars:** 5 seconds of immunity, and nothing else. Picking one up while immune refreshes the five seconds, never stacks them.
+- **Hit by any flying obstacle:** the run ends. Tumbling sleigh, dog shakes itself off, screen eases to the end card.
+- **Birds do not exist in this build.** They were cut. `bird.png` sits in the assets folder as an unused file, it is not in the manifest, and it must never be spawned.
 - **Presents are unlimited**, with a 0.32s cooldown between drops. No ammo count, no present cap.
 - **HUD shows exactly two numbers:** presents delivered and the current best. No timer, no lives, no meters.
 
@@ -47,7 +47,7 @@ These numbers are a starting point, not sacred. Put every one in config and expo
 
 - Vanilla JavaScript ES modules, Canvas 2D. No game framework, no Three.js, no physics library.
 - Vite for dev server and build only. Output is a plain static folder.
-- **One network dependency: the leaderboard.** Everything else runs offline; if the score service is unreachable the game must play normally and the end card must show a quiet "scores are offline" line instead of an error.
+- **One network dependency: the leaderboard.** Everything else runs offline; if the leaderboard is unreachable the game must play normally and the end card must show a quiet "the leaderboard is offline" line instead of an error.
 - Everything else local. No CDN fonts; ship fonts in `/assets/fonts`.
 - Target 60fps on a 2018 mid-range Android phone. Budget: one background canvas with parallax, one entity canvas, DOM for HUD and menus.
 - No autoplay audio. Start audio on the first tap on the title screen.
@@ -71,26 +71,27 @@ Shared across everyone with the link, so it needs a real backend. Use **Supabase
 One table:
 
 ```sql
-create table scores (
+create table flights (
   id bigint generated always as identity primary key,
   initials text not null check (char_length(initials) between 1 and 3),
-  score int not null check (score between 0 and 100000),
+  presents int not null check (presents between 0 and 10000),
+  duration_ms int not null default 0,
   created_at timestamptz not null default now()
 );
-alter table scores enable row level security;
-create policy "anyone can read" on scores for select using (true);
-create policy "anyone can insert" on scores for insert with check (true);
-create index on scores (score desc, created_at asc);
+alter table flights enable row level security;
+create policy "anyone can read" on flights for select using (true);
+create policy "anyone can insert" on flights for insert with check (true);
+create index on flights (presents desc, created_at asc);
 ```
 
 Client behaviour:
 
-- `select id, initials, score from scores order by score desc, created_at asc limit 5`, fetched on the end card and on the title screen.
-- One insert per finished run with a score above zero. Never insert a zero.
+- `select id, initials, presents from flights order by presents desc, created_at asc limit 5`, fetched on the end card and on the title screen.
+- One insert per finished run that landed at least one present. Never insert a zero-present flight, and never insert anything for a run that ended before the first gift.
 - Three uppercase initials, A-Z and 0-9, entered with an on-screen keypad as well as the keyboard. Default to the last used initials from localStorage so a repeat run is one tap.
 - Sanitise initials client-side and rely on the check constraints; never build SQL strings.
 - The anon key is safe in the client because the policies only allow read and insert. Never ship the service role key.
-- On a new personal best, the greeting says so in one line.
+- On a new personal best (most presents), the greeting says so in one line.
 
 Setup steps for Brendan, once: create a Supabase project, run the SQL above, copy the project URL and anon key into `.env` as `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Vite inlines them at build time; that is expected for these keys. Free tier never sleeps a project that has traffic, and Supabase is reachable from Hong Kong without a VPN.
 
@@ -102,7 +103,7 @@ Setup steps for Brendan, once: create a Supabase project, run the SQL above, cop
   config.js            every tuning number, keys, palette
   content.js           names, greeting text, HUD labels
   assets.js            loads manifest, exposes sprite(name) and sheet(name)
-  scores.js            the only file that talks to Supabase
+  leaderboard.js       the only file that talks to Supabase
   scenes/title.js      logo, start, how to play, sound toggle, top five
   scenes/game.js       run loop, clock, scoring, difficulty curve
   scenes/results.js    tumble, greeting, initials entry, top five, fly again
@@ -150,10 +151,10 @@ Art comes from Figma (Brendan is designing it, then it lands in the project). Bu
 - `title` — logo, Start, sound toggle, top five, and the four-rule block on the right third. The rules are not optional and not hidden behind a link: a single drone ends the run and the player has to know that before they press Start.
 - `game` — HUD only: presents delivered top left, best top right, mute and pause small.
 - `pause` — resume, restart, sound.
-- `results` — "The reindeer need a breather", the score, initials entry, top five, "Fly again", and the Christmas greeting card with the three of them waving and the message from `content.js`.
-- `offline` — a state, not a screen: score service unreachable, end card still works.
+- "The reindeer need a breather", the presents delivered, initials entry, top five, "Fly again", and the Christmas greeting card with the three of them waving and the message from `content.js`.
+- `offline` — a state, not a screen: leaderboard unreachable, end card still works.
 
-Never the words "game over", "you died", "failed", or "try again". The end screen is a greeting that happens to contain a score.
+Never the words "game over", "you died", "failed", or "try again". The end screen is a greeting that happens to contain a tally.
 
 On the first run only, four timed hints fade in during play, from `content.js`. One flag in localStorage kills them forever after.
 
@@ -166,26 +167,26 @@ Vite project, canvas, resize with DPR, scene switcher, three parallax layers of 
 Player rig with placeholder shapes and the steering spring for pointer, drag, touch and keyboard. Tilt, bob, shadow, snow. Debug overlay with FPS and player Y. Done when dragging is smooth with no jitter and the sled cannot leave bounds.
 
 **M3, the toy (one day).**
-Houses and dropZones scrolling, star spawning and immunity, present drop with lead physics, landing, chimney hit, score, guide line and reticle. Done when you can deliver ten presents by hand in placeholder art and every number is in config.
+Houses and dropZones scrolling, star spawning and immunity, present drop with lead physics, landing, chimney hit, tally, guide line and reticle. Done when you can deliver ten presents by hand in placeholder art and every number is in config.
 
 **M4, danger (half a day).**
 Drones, the difficulty curve, collision, run-ending tumble, immunity shoving drones aside. Done when a hit ends the run exactly once, immunity is visible from across a room, and the drone count rises on schedule.
 
 **M5, the ending (half a day).**
-Tumble, "The reindeer need a breather", score, initials keypad, top five, greeting card with names and message, characters waving, Fly again. Done when a full run reaches the greeting with no state bugs and replay restarts cleanly.
+Tumble, "The reindeer need a breather", presents tally, initials keypad, top five, greeting card with names and message, characters waving, Fly again. Done when a full run reaches the greeting with no state bugs and replay restarts cleanly.
 
-**M6, scores and art (one to two days).**
+**M6, leaderboard and art (one to two days).**
 Supabase wired with graceful offline, real sprites via the manifest, synthesised sound, difficulty tuning, real device test, loading screen, title card from Figma.
 
 ## 11. Definition of done
 
 - Opens from a static host, no console errors.
-- Plays fully with the score service unreachable, degrading to the offline line only.
+- Plays fully with the leaderboard unreachable, degrading to the offline line only.
 - 60fps on a mid-range phone, no frame spikes when a house and three drones are on screen.
 - Endless run playable with keyboard, mouse and touch.
-- Score equals presents delivered times 20, exactly.
+- The only number tracked anywhere is gifts delivered. No points, no multipliers, no score arithmetic.
 - One hit ends the run once; immunity prevents it for exactly 5s.
-- No state left behind on replay: no duplicated timers, stuck sprites, leaking audio nodes, duplicate score inserts.
+- No state left behind on replay: no duplicated timers, stuck sprites, leaking audio nodes, duplicate leaderboard inserts.
 - Every asset path comes from `manifest.json`, no hardcoded filenames.
 - Greeting shows the right names and text from `content.js`.
 - Initials survive a reload and prefills correctly.
@@ -193,7 +194,7 @@ Supabase wired with graceful offline, real sprites via the manifest, synthesised
 ## 12. Guardrails for KIMI
 
 - Do not add features not in this document. No lives, no level select, no share buttons, no achievements, no unlockables.
-- No birds. They were cut on purpose.
+- No birds, and no points. Both were cut on purpose; do not reintroduce either to make the game feel more gamey.
 - Do not use a framework or a 3D engine. The 3D look comes from artwork, not code.
 - Never block on missing assets. Placeholders first, always.
 - Keep the game working at every milestone. A broken M3 is worse than a late M4.
@@ -224,7 +225,7 @@ Do not composite the rig from `cast.dog_run` plus the sleigh unless you are deli
 - Swap the rig out for this sprite on the frame the player is hit, and keep it up behind the results card. Cut, do not fade: a crash is sudden, and a cross-fade reads as a glitch.
 - Its pivot is the bottom centre of the whole group, so draw it at the same ground line the rig was using and the characters will not jump between the swap.
 - It is a still. If the results screen feels dead, move the camera or the snowfall behind it, not the sprite.
-- The bird and drone hits both end the run, so both should land on this sprite; the dog's tumble strip is for the earlier glance-off hits if you keep any.
+- Every obstacle hit ends the run, so all of them land on this sprite. The dog's tumble strip is unused now: there are no glancing hits left to animate.
 
 
 
@@ -257,7 +258,7 @@ In short:
 - **Phases by elapsed time.** 0-6s nothing (the player is learning that presents drop straight down). 6-25s drones only. 25-45s add EVE. 45-70s add Buzz. 70-95s add the carpet. 95-115s add the catbus. 115-120s add the UFO.
 - **Weights and gaps per phase** are in the table in 04. The gap tightens from 3.0s to 1.5s across the six phases and the world speed climbs 340 to 620 px/s. Change one thing at a time when tuning.
 - **Every obstacle faces left.** They travel right to left toward a sled coming from the left.
-- **Every flying obstacle ends the run.** Birds are the exception: they only cost 10 points. That is the whole difficulty budget, so hitboxes are forgiving fractions of each sprite, listed per obstacle in 04.
+- **Every flying obstacle ends the run, and nothing costs points.** There are no birds in this build and no points anywhere: the only tally is presents delivered. That is the whole difficulty budget, so hitboxes are forgiving fractions of each sprite, listed per obstacle in 04.
 - **The new obstacles are all in the manifest** under `obstacles` with `appears_at`, `hitbox` and `nominal_speed`, and the balloon prop is `props.balloons`.
 - **Two late flourishes, both cosmetic:** the UFO beams a house and lifts it away in the last phase, and from phase 5 a house can release the balloon cluster as it leaves. Neither can hurt the player.
 - **All of it lives in one `difficulty` object in `src/config.js`**, the RNG is seeded per run so a spawn pattern can be reproduced, and a `D` key debug overlay shows phase, elapsed, speed and next spawn. Tune by measuring run lengths, not by feel.
@@ -274,9 +275,9 @@ A delivery needs to feel like a hit, not just a number change. Three layers, all
 
 1. **Puff** at the chimney mouth: a white ellipse, 0.55s, scaling from 14px to 60px, alpha 170 fading to zero. Draw it in the snow colour so it reads as snow knocked loose.
 2. **Gold ring**: an ellipse outline expanding from 10px to 68px over the same 0.55s, stroke thinning from 6px to 1px, alpha 220 to 0.
-3. **Score pop**: "+20" in the display face, gold, rising 44px and fading, starting at the mouth and drifting up.
+3. **No points pop.** There is nothing to count up: the tally in the HUD ticks on its own. A "+1" at every chimney would read as arcade noise in a game that is meant to feel like a gift.
 
 Timing is deliberately short. Anything longer and the next chimney arrives before the effect clears, which makes the screen feel busy. On a miss, no effect at all: silence is the feedback.
 
-The same three pieces reskin for a star pickup (gold ring only, no puff) and for a drone hit (red ring, no pop).
+The same pieces reskin for a star pickup (gold ring only, no puff) and for an obstacle hit (red ring, no pop).
 
