@@ -24,16 +24,20 @@ Time is elapsed run time. Weights are relative chances when a spawn is due.
 | Phase | Clock | Obstacles allowed (weight) | Gap between spawns | World speed |
 |---|---|---|---|---|
 | 0 · warm-up | 0 to 6 s | none | — | 340 px/s |
-| 1 · drones | 6 to 25 s | drone (100) | 3.0 s (2.6 to 3.4) | 340 → 380 |
-| 2 · EVE | 25 to 45 s | drone 70, EVE 30 | 2.4 s (2.1 to 2.7) | 380 → 430 |
-| 3 · Buzz | 45 to 70 s | drone 40, EVE 30, Buzz 30 | 2.0 s (1.7 to 2.3) | 430 → 490 |
-| 4 · carpet | 70 to 95 s | drone 25, EVE 20, Buzz 25, carpet 30 | 1.8 s (1.5 to 2.1) | 490 → 540 |
-| 5 · catbus | 95 to 115 s | drone 20, EVE 15, Buzz 20, carpet 25, catbus 20 | 1.6 s (1.4 to 1.9) | 540 → 590 |
-| 6 · UFO | 115 to 120 s | as phase 5, plus UFO 10 | 1.5 s (1.3 to 1.7) | 590 → 620 |
+| 1 · drones | 6 to 20 s | drone (100) | 3.0 s (2.7 to 3.3) | 340 → 370 |
+| 2 · EVE | 20 to 30 s | drone 75, EVE 25 | 2.6 s (2.3 to 2.9) | 370 → 420 |
+| 3 · UFO | 30 to 45 s | drone 55, EVE 25, UFO 10 | 2.4 s (2.1 to 2.7) | 420 → 470 |
+| 4 · Buzz | 45 to 60 s | drone 40, EVE 25, UFO 10, Buzz 25 | 2.1 s (1.8 to 2.4) | 470 → 510 |
+| 5 · carpet | 60 to 75 s | drone 30, EVE 20, UFO 10, Buzz 20, carpet 20 | 1.9 s (1.6 to 2.2) | 510 → 550 |
+| 6 · nimbus | 75 to 90 s | drone 25, EVE 15, UFO 10, Buzz 15, carpet 20, nimbus 15 | 1.7 s (1.4 to 2.0) | 550 → 590 |
+| 7 · catbus | 90 to 120 s | drone 20, EVE 12, UFO 10, Buzz 12, carpet 18, nimbus 14, catbus 14 | 1.5 s (1.3 to 1.8) | 590 → 620 |
 
-Two rules the table doesn't show:
+Rules the table doesn't show:
 
 - **Change one thing at a time.** A new obstacle joins at the start of its phase and the phase before it is where the player learns it: the new one always arrives *slower* than the world speed for its first 10 seconds, so it reads before it threatens.
+- **The order is fixed and it is the difficulty curve:** drone, EVE, Buzz, carpet, nimbus, catbus. The nimbus weaves and the catbus is huge, so they come after the player has learned to read a lane.
+- **The UFO is the exception to the order.** It joins early, at 30 seconds, because it is slow and crossing, and it is the one obstacle that announces itself. It carries a low weight (10) in every phase after that.
+- **Balloons start early, at 15 seconds,** as a house beat rather than an obstacle: they are scenery, and having them appear while the player is still learning keeps the middle distance alive.
 - **Never ramp on a curve the player can't read.** The world speed only ever goes up, never down, and never jumps more than 8 percent at a phase boundary. Everything else about difficulty is spawn rhythm.
 
 ## Fairness rules, which matter more than the numbers above
@@ -77,19 +81,26 @@ The sprites are authored larger than they are drawn. On a 1920x1080 logical fram
 
 Both are cosmetic, both are in the top phases only, and neither can hurt the player.
 
-- **UFO beams a house (phase 6).** When a UFO spawns, it picks a house 600 to 900 px ahead. After 0.6 s it draws a soft cone down to that house, the house lifts 120 px over 1.2 s while fading, and the house stops being a drop target for its pass. The UFO then flies on. The beam is drawn in code as a translucent trapezoid, warm white, 18 percent opacity, with a soft edge: do not generate it as art.
-- **A house releases balloons (phase 5 and up).** Each house that scrolls past has a 15 percent chance to release `props.balloons` after it leaves the drop window. The balloons rise at 60 px/s while drifting left at world speed, and are gone once off screen. They are scenery: no collision, no score.
+- **UFO beams a house (from 60 s).** When a UFO spawns, it picks a house 600 to 900 px ahead. After 0.6 s it draws a soft cone down to that house, the house lifts 120 px over 1.2 s while fading, and the house stops being a drop target for its pass. The UFO then flies on. The beam is drawn in code as a translucent trapezoid, warm white, 18 percent opacity, with a soft edge: do not generate it as art.
+- **A house releases balloons (from 15 s).** Each house that scrolls past has a 15 percent chance to release `props.balloons` after it leaves the drop window. The balloons rise at 60 px/s while drifting left at world speed, and are gone once off screen. They are scenery: no collision, no score.
 
-## How to know the tuning is right
+## How the tuning gets checked
 
-Log every run with `{ duration_s, phase_at_death, obstacle_that_hit }` to the console in dev builds, play 20 runs, and read the distribution rather than the average:
+**Brendan does the testing, not KIMI.** Do not run automated playtests, do not script bots, and do not spend time self-testing: hand the build over and wait for the report. What KIMI owes the tester is the ability to reach any phase instantly instead of surviving 90 seconds first:
 
-- median under 20 s → phase 1 and 2 gaps are too tight, widen them by 0.4 s
-- median over 40 s → the phase gates are too generous, pull each phase 10 s earlier
-- deaths clustering on one obstacle → widen that obstacle's gap by 0.3 s and shrink its hitbox by 0.05
-- nobody passing 60 s → the speed ramp is the problem, not the spawn rate; flatten it by 20 percent
+- A debug overlay on `D` showing phase, elapsed time, world speed and the next spawn countdown.
+- Phase jump keys, `1` to `7`, which set the run clock to the start of that phase and reseed the spawner. Tuning a phase should take one keypress, not a run.
+- A seeded RNG per run so a pattern that broke something can be reproduced exactly from the same seed.
 
-Change one number, re-measure. A difficulty pass that changes four things at once cannot be read.
+When the tester reports, the fix is one number at a time:
+
+- dying before 15 s → widen phase 1 and 2 gaps by 0.4 s
+- dying around 20 to 35 s → the UFO weight or the EVE bob is the suspect, not the gap
+- stuck around 45 to 60 s → look at the Buzz overspeed first, then the gap
+- nobody getting past 75 s → the nimbus weave amplitude is usually the problem, not the density
+- dying instantly at 90 s → the catbus telegraph is too short
+
+Change one number, ask for another playtest. A difficulty pass that changes four things cannot be read.
 
 ## Implementation notes
 

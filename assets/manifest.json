@@ -136,7 +136,7 @@
    ],
    "faces": "left (travels right to left, toward a sled coming from the left)",
    "hitbox": 0.58,
-   "appears_at": 25,
+   "appears_at": 20,
    "nominal_speed": 560,
    "note": "hovering white robot, drifts slowly in its lane"
   },
@@ -166,7 +166,7 @@
    ],
    "faces": "left (travels right to left, toward a sled coming from the left)",
    "hitbox": 0.8,
-   "appears_at": 70,
+   "appears_at": 60,
    "nominal_speed": 260,
    "note": "slow and wide, occupies two lanes; the big hitbox is forgiving at 0.80"
   },
@@ -181,7 +181,7 @@
    ],
    "faces": "left (travels right to left, toward a sled coming from the left)",
    "hitbox": 0.78,
-   "appears_at": 95,
+   "appears_at": 90,
    "nominal_speed": 320,
    "note": "large and quick, needs a 1.2s telegraph"
   },
@@ -196,7 +196,7 @@
    ],
    "faces": "left (travels right to left, toward a sled coming from the left)",
    "hitbox": 0.62,
-   "appears_at": null,
+   "appears_at": 75,
    "nominal_speed": 380,
    "note": "weaves up and down on a sine path, 40px amplitude"
   },
@@ -211,7 +211,7 @@
    ],
    "faces": "left (travels right to left, toward a sled coming from the left)",
    "hitbox": 0.7,
-   "appears_at": 115,
+   "appears_at": 30,
    "nominal_speed": 440,
    "note": "rare, crosses from the top, beams houses in the top tier"
   }

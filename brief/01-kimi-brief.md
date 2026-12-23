@@ -255,13 +255,13 @@ The run has no fixed length: it ends when the sled is hit, and it is capped at 1
 
 In short:
 
-- **Phases by elapsed time.** 0-6s nothing (the player is learning that presents drop straight down). 6-25s drones only. 25-45s add EVE. 45-70s add Buzz. 70-95s add the carpet. 95-115s add the catbus. 115-120s add the UFO.
-- **Weights and gaps per phase** are in the table in 04. The gap tightens from 3.0s to 1.5s across the six phases and the world speed climbs 340 to 620 px/s. Change one thing at a time when tuning.
+- **The order is fixed: drone, EVE, Buzz, carpet, nimbus, catbus.** By elapsed time: 0-6s nothing (the player is learning that presents drop straight down), 6s drone, 20s EVE, 30s UFO, 45s Buzz, 60s carpet, 75s nimbus, 90s catbus. The UFO is the exception to the order because it is slow and announces itself. Balloons start at 15s as a house beat, not an obstacle.
+- **Weights and gaps per phase** are in the table in 04. The gap tightens from 3.0s to 1.5s across seven phases and the world speed climbs 340 to 620 px/s. Change one thing at a time when tuning.
 - **Every obstacle faces left.** They travel right to left toward a sled coming from the left.
 - **Every flying obstacle ends the run, and nothing costs points.** There are no birds in this build and no points anywhere: the only tally is presents delivered. That is the whole difficulty budget, so hitboxes are forgiving fractions of each sprite, listed per obstacle in 04.
 - **The new obstacles are all in the manifest** under `obstacles` with `appears_at`, `hitbox` and `nominal_speed`, and the balloon prop is `props.balloons`.
-- **Two late flourishes, both cosmetic:** the UFO beams a house and lifts it away in the last phase, and from phase 5 a house can release the balloon cluster as it leaves. Neither can hurt the player.
-- **All of it lives in one `difficulty` object in `src/config.js`**, the RNG is seeded per run so a spawn pattern can be reproduced, and a `D` key debug overlay shows phase, elapsed, speed and next spawn. Tune by measuring run lengths, not by feel.
+- **Two flourishes, both cosmetic:** from 60s a UFO beams a house and lifts it away, and from 15s a house can release the balloon cluster as it leaves. Neither can hurt the player.
+- **All of it lives in one `difficulty` object in `src/config.js`**, the RNG is seeded per run so a spawn pattern can be reproduced, and a `D` key debug overlay shows phase, elapsed, speed and next spawn. Phase jump keys 1 to 7 set the clock to the start of a phase, so testing any tier takes a keypress. **Brendan does all the playtesting; do not script bots or run automated runs.**
 
 ## Clearance rules that make the game fair
 
