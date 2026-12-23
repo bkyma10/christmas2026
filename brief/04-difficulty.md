@@ -104,10 +104,10 @@ Drawn sizes on a 1920x1080 logical frame, keeping each sprite's aspect ratio:
 - duo: 200 tall
 - eve: 210 tall
 - carpet: 300 wide
-- kiki: 300 wide
-- nimbus: 220 tall
+- kiki: 300 wide (548 x 284 source, 1.93:1)
+- nimbus: 200 tall (148 x 146 source)
 - ariel: 245 tall
-- buzz: 300 tall
+- buzz: 300 wide (458 x 286 source)
 - catbus: 320 wide
 
 ## How the tuning gets checked

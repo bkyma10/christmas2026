@@ -192,35 +192,37 @@
    "file": "sprites/obst_kiki.webp",
    "kind": "animated webp (alpha)",
    "fw": 300,
-   "fh": 163,
+   "fh": 155,
    "appears_at": 61,
    "hitbox": 0.7,
    "nominal_speed": 480,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "note": "wide and quick, adds 100px/s",
+   "note": "wide and quick, adds 100px/s | rebuilt from the original GIF, so the alpha is exact",
    "frames": 2,
    "fps": 8,
    "cell": [
-    320,
-    174
-   ]
+    548,
+    284
+   ],
+   "source": "kiki.gif"
   },
   "nimbus": {
    "file": "sprites/obst_nimbus.webp",
    "kind": "animated webp (alpha)",
-   "fw": 220,
-   "fh": 220,
+   "fw": 200,
+   "fh": 197,
    "appears_at": 72,
    "hitbox": 0.62,
    "nominal_speed": 380,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "note": "weaves: sine path, 40px amplitude, 1.6s period",
+   "note": "weaves: sine path, 40px amplitude, 1.6s period | rebuilt from the original GIF, so the alpha is exact",
    "frames": 7,
    "fps": 15,
    "cell": [
-    150,
-    150
-   ]
+    148,
+    146
+   ],
+   "source": "goku.gif"
   },
   "ariel": {
    "file": "sprites/obst_ariel.webp",
@@ -243,18 +245,19 @@
    "file": "sprites/obst_buzz.webp",
    "kind": "animated webp (alpha)",
    "fw": 300,
-   "fh": 192,
+   "fh": 187,
    "appears_at": 94,
    "hitbox": 0.65,
    "nominal_speed": 520,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "note": "fast, adds 120px/s, slight sine of 20px",
+   "note": "fast, adds 120px/s, slight sine of 20px | rebuilt from the original GIF, so the alpha is exact",
    "frames": 4,
    "fps": 8,
    "cell": [
-    316,
-    202
-   ]
+    458,
+    286
+   ],
+   "source": "woody_buzz.gif"
   },
   "catbus": {
    "file": "sprites/obst_catbus.webp",
