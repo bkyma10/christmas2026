@@ -287,6 +287,21 @@
    ],
    "source": "catbus.gif",
    "draw_wide": 340
+  },
+  "ufo": {
+   "file": "sprites/obst_ufo.png",
+   "fw": 520,
+   "fh": 299,
+   "frames": 1,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "hitbox": 0.7,
+   "appears_at": 30,
+   "nominal_speed": 440,
+   "note": "rare, crosses from the top, beams houses in the top tier"
   }
  },
  "houses": {
@@ -411,6 +426,17 @@
     0.5,
     0.85
    ]
+  },
+  "balloons": {
+   "file": "sprites/prop_balloons.png",
+   "fw": 403,
+   "fh": 750,
+   "frames": 1,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "note": "released from a house in the top difficulty tier; cosmetic, rises and drifts left, no collision"
   }
  },
  "background": {
