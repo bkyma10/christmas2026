@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 
 PAD = 2
-MIN_FPS = 8
+MIN_FLIP_FPS = 8     # 2-4 frame pose flips need a floor or they look frozen
 FILL_HOLES = True      # a GIF's alpha can have stray transparent pixels inside the art
 
 
@@ -103,7 +103,13 @@ def main(src, out, name, fps_override=None):
         for f in frames:
             c, n = clean_alpha(f); cleaned.append(c); filled_total += n
         frames = cleaned
-    fps = fps_override or max(MIN_FPS, min(15, round(len(frames) / (dur_ms / 1000.0))))
+    if fps_override:
+        fps = fps_override
+    elif len(frames) <= 4:
+        fps = MIN_FLIP_FPS
+    else:
+        # keep the GIF's own timing where it is sane; do not speed the art up
+        fps = max(5, min(15, round(len(frames) / (dur_ms / 1000.0))))
     boxes = [f.split()[3].getbbox() for f in frames]
     x0 = max(0, min(b[0] for b in boxes) - PAD); y0 = max(0, min(b[1] for b in boxes) - PAD)
     x1 = min(frames[0].width, max(b[2] for b in boxes) + PAD)

@@ -129,13 +129,15 @@
    "hitbox": 0.7,
    "nominal_speed": 400,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "note": "small clownfish, quick and straight, adds 60px/s",
+   "note": "small clownfish, quick and straight, adds 60px/s | rebuilt from the original GIF, so the alpha is exact",
    "frames": 22,
    "fps": 7,
    "cell": [
-    320,
-    304
-   ]
+    498,
+    466
+   ],
+   "source": "nemo.gif",
+   "draw_wide": 220
   },
   "duo": {
    "file": "sprites/obst_duo.webp",
@@ -146,13 +148,15 @@
    "hitbox": 0.65,
    "nominal_speed": 330,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "note": "owl, bobs gently as it flies, slows the player down rather than threatening",
+   "note": "owl, bobs gently as it flies, slows the player down rather than threatening | rebuilt from the original GIF, so the alpha is exact",
    "frames": 44,
    "fps": 12,
    "cell": [
-    156,
-    140
-   ]
+    144,
+    128
+   ],
+   "source": "duolingo.gif",
+   "draw_wide": 200
   },
   "eve": {
    "file": "sprites/obst_eve.webp",
@@ -163,13 +167,15 @@
    "hitbox": 0.58,
    "nominal_speed": 350,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "note": "hovers and drifts slowly in its lane",
+   "note": "hovers and drifts slowly in its lane | rebuilt from the original GIF, so the alpha is exact",
    "frames": 24,
    "fps": 11,
    "cell": [
-    144,
-    134
-   ]
+    138,
+    128
+   ],
+   "source": "eve.gif",
+   "draw_wide": 200
   },
   "carpet": {
    "file": "sprites/obst_carpet.webp",
@@ -180,13 +186,15 @@
    "hitbox": 0.75,
    "nominal_speed": 300,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "note": "wide and slow, the most forgiving hitbox for its size",
+   "note": "wide and slow, the most forgiving hitbox for its size | rebuilt from the original GIF, so the alpha is exact",
    "frames": 19,
    "fps": 14,
    "cell": [
-    320,
-    202
-   ]
+    470,
+    284
+   ],
+   "source": "magic_carpet.gif",
+   "draw_wide": 300
   },
   "kiki": {
    "file": "sprites/obst_kiki.webp",
@@ -233,13 +241,15 @@
    "hitbox": 0.6,
    "nominal_speed": 320,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "note": "slow and graceful, floats up 30px across her pass, bubbles trail her",
+   "note": "slow and graceful, floats up 30px across her pass, bubbles trail her | rebuilt from the original GIF, so the alpha is exact",
    "frames": 17,
    "fps": 5,
    "cell": [
-    208,
-    192
-   ]
+    244,
+    240
+   ],
+   "source": "ariel.gif",
+   "draw_wide": 240
   },
   "buzz": {
    "file": "sprites/obst_buzz.webp",
@@ -268,13 +278,15 @@
    "hitbox": 0.78,
    "nominal_speed": 420,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "note": "large, needs a 1.2s telegraph",
+   "note": "large, needs a 1.2s telegraph | rebuilt from the original GIF, so the alpha is exact",
    "frames": 3,
    "fps": 8,
    "cell": [
-    320,
-    152
-   ]
+    500,
+    236
+   ],
+   "source": "catbus.gif",
+   "draw_wide": 340
   }
  },
  "houses": {

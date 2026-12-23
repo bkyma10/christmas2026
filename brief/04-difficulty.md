@@ -97,18 +97,18 @@ Author the hitbox as a fraction of the sprite's own box, centred, never as the f
 
 ## Draw sizes
 
-Drawn sizes on a 1920x1080 logical frame, keeping each sprite's aspect ratio:
+Drawn sizes on a 1920x1080 logical frame, given as a width with the height following from each sprite's own aspect ratio:
 
 - drone: 260 x 220 (as now)
-- nemo: 220 tall
-- duo: 200 tall
-- eve: 210 tall
+- nemo: 220 wide
+- duo: 200 wide
+- eve: 200 wide
 - carpet: 300 wide
-- kiki: 300 wide (548 x 284 source, 1.93:1)
-- nimbus: 200 tall (148 x 146 source)
-- ariel: 245 tall
-- buzz: 300 wide (458 x 286 source)
-- catbus: 320 wide
+- kiki: 300 wide
+- nimbus: 200 wide
+- ariel: 240 wide
+- buzz: 300 wide
+- catbus: 340 wide
 
 ## How the tuning gets checked
 
