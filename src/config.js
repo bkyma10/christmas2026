@@ -109,8 +109,7 @@ export const CONFIG = {
   // RNG is seeded so a pattern can be reproduced.
   difficulty: {
     runCap: 120,              // s; past the cap the final phase just holds
-    band: { y0: 300, y1: 620 }, // the sled's flight band: spawns never start inside it
-    corridor: 120,            // one safe gap this tall must survive across the band
+    corridor: 120,            // one safe gap this tall must survive across the lane range
     laneGap: 240,             // same-lane vertical separation between obstacles
     laneWindow: 480,          // horizontal window the lane gap applies within
     nearMiss: { r: 40, hold: 0.4 }, // a pass this close past the hit circle buys quiet
@@ -163,7 +162,10 @@ export const CONFIG = {
     // drop point so it happens in view, clamped inside the drop window.
     balloons: { from: 15, chance: 0.15, scale: 0.22, lead: 1150, pop: 0.35, hold: 0.3, liftMin: 0.8, liftMax: 2.4, maxRiseV: 650, pad: 140 },
     introSlow: { time: 10, factor: 0.85 }, // a newly joined type arrives slower for its first seconds
-    lanes: { yMin: 120, yMax: 920, clearance: 40 }, // spawn lanes above/below the band
+    lanes: { yMin: 220, yMax: 780 }, // spawn lanes inside the player's movable area (200-820): extremes were unreachable
+    // Difficulty weave: every obstacle sways around its lane, amplitude and
+    // speed rising linearly across the run (interp by clock over runCap).
+    drift: { amp: [0, 30], period: [2.6, 1.4] },
     despawnMargin: 320,       // px beyond the frame before removal
     // The immunity shove: an obstacle touching the sled while the star is up
     // gets kicked aside with a squash instead of ending the run.
@@ -200,26 +202,26 @@ export const CONFIG = {
   // card, greeting on the left page, score + initials + top five on the right.
   // Re-spaced with more air between the sections than the raw measurements.
   results: {
-    card:   { x: 216, y: 30, w: 1490, h: 900 },
+    card:   { x: 216, y: 90, w: 1490, h: 900 }, // vertically centred in the 1080 frame
     foldX:  962,
     left:   { cx: 588 },
     right:  { cx: 1335 },
     risePx: 24,
     riseTime: 0.22,
     countTime: 0.8,       // the score counts up before the caret starts
-    wave:     { x: 588, y: 445, scale: 0.75 }, // couple_wave art, left page top
-    greeting: { y1: 545, y2: 609, font: 64 },  // two lines: "...Christmas" / "and Happy New Year!"
-    body:     { y1: 678, lineH: 40, font: 26, wrapW: 660 },
-    signature:{ y: 800, font: 32 },
-    newBest:  { y: 124, font: 26 },            // gold line, only on a new best
-    score:    { y: 214, font: 96 },
-    caption:  { y: 310, font: 15 },
-    dividerY: 350, dividerW: 560,
-    prompt:   { y: 404, font: 26 },
-    hint:     { y: 442, font: 20 },
-    slots:    { x: 1183, y: 472, w: 96, h: 120, pitch: 104, font: 64 },
-    board:    { headingY: 650, firstY: 692, pitch: 38, rankX: 1121, leftX: 1168, rightX: 1558, font: 24, tileX: 1104, tileW: 471, tileH: 32 },
-    button:   { cx: 960, cy: 995, w: 440, h: 100, font: 36 },
+    wave:     { x: 588, y: 460, scale: 0.70 }, // couple_wave art, left page top
+    greeting: { y1: 528, y2: 592, font: 64 },  // two lines: "...Christmas" / "and Happy New Year!"
+    body:     { y1: 664, lineH: 40, font: 26, wrapW: 660 },
+    signature:{ y: 732, font: 32 },
+    newBest:  { y: 184, font: 26 },            // gold line, only on a new best
+    score:    { y: 274, font: 96 },
+    caption:  { y: 370, font: 15 },
+    dividerY: 410, dividerW: 560,
+    prompt:   { y: 464, font: 26 },
+    hint:     { y: 502, font: 20 },
+    slots:    { x: 1183, y: 532, w: 96, h: 120, pitch: 104, font: 64 },
+    board:    { headingY: 710, firstY: 752, pitch: 38, rankX: 1121, leftX: 1168, rightX: 1558, font: 24, tileX: 1104, tileW: 471, tileH: 32 },
+    button:   { cx: 588, cy: 850, w: 440, h: 100, font: 36 }, // left page, below the signature
     caretBlink: 0.53,
     backdropBlur: 8,    // CSS px: the world frosts over behind the card and button
     backdropVeil: 0.42, // paper veil alpha on top of the blur

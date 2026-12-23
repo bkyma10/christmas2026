@@ -5,11 +5,11 @@
 // number lives in CONFIG.difficulty; the run RNG is seeded so a pattern
 // reproduces (same seed, same keypresses, same sequence).
 //
-// Fairness, per the brief: nothing spawns inside the sled's flight band,
-// every spawn carries its warning time at current speed, one 120px corridor
-// always survives across the band, same-lane spawns keep 240px apart, and a
-// near miss buys 0.4s of quiet. On an immune touch an obstacle is shoved
-// aside with a squash instead of ending the run.
+// Fairness: spawns stay inside the player's movable area (lanes), every
+// spawn carries its warning time at current speed, one 120px corridor
+// always survives across the lane range, same-lane spawns keep 240px apart,
+// and a near miss buys 0.4s of quiet. On an immune touch an obstacle is
+// shoved aside with a squash instead of ending the run.
 
 import { CONFIG } from '../config.js';
 import * as Assets from '../assets.js';
@@ -64,6 +64,15 @@ for (const type of Object.keys(F.types)) {
   APPEARS[type] = at;
 }
 
+// Difficulty weave at a run clock: amplitude and speed interpolate across
+// the run so late obstacles hunt the player's altitude instead of holding.
+function driftAt(clock) {
+  const k = Math.min(1, clock / F.runCap);
+  const [a0, a1] = F.drift.amp;
+  const [p0, p1] = F.drift.period;
+  return { amp: a0 + (a1 - a0) * k, period: p0 + (p1 - p0) * k };
+}
+
 // Wobble bound by type, for the corridor projection: how far off its lane
 // an obstacle can drift while approaching.
 function wobbleAmp(type) {
@@ -112,26 +121,28 @@ export function Obstacles() {
     return { key, scale };
   }
 
-  // One safe corridor: walking the band past every approaching obstacle's
-  // wobble-expanded hitbox must leave a gap at least `corridor` tall.
+  // One safe corridor: walking the lane range past every approaching
+  // obstacle's wobble-expanded hitbox must leave a gap at least `corridor`
+  // tall. The difficulty weave counts toward the wobble.
   function corridorSurvives() {
     const sledX = CONFIG.player.x;
+    const drift = driftAt(clockNow).amp;
     const spans = [];
     for (const o of list) {
       if (o.x <= sledX || F.types[o.type].harmless) continue;
       const r = rect(o);
-      const amp = wobbleAmp(o.type);
-      const top = Math.max(F.band.y0, r.y - amp);
-      const bot = Math.min(F.band.y1, r.y + r.h + amp);
+      const amp = wobbleAmp(o.type) + drift;
+      const top = Math.max(F.lanes.yMin, r.y - amp);
+      const bot = Math.min(F.lanes.yMax, r.y + r.h + amp);
       if (bot > top) spans.push([top, bot]);
     }
     spans.sort((a, b) => a[0] - b[0]);
-    let edge = F.band.y0;
+    let edge = F.lanes.yMin;
     for (const [top, bot] of spans) {
       if (top - edge >= F.corridor) return true;
       edge = Math.max(edge, bot);
     }
-    return F.band.y1 - edge >= F.corridor;
+    return F.lanes.yMax - edge >= F.corridor;
   }
 
   function trySpawn(clock, v, houses, world) {
@@ -149,20 +160,14 @@ export function Obstacles() {
     const warn = F.types[type].telegraph || F.warning;
     const spawnX = v.dx0 + v.dw + screenSpeed(type, clock, world) * warn;
 
-    // Lane: above or below the flight band, never inside it.
-    const upperTop = F.lanes.yMin;
-    const upperBot = F.band.y0 - F.lanes.clearance;
-    const lowerTop = F.band.y1 + F.lanes.clearance;
-    const lowerBot = F.lanes.yMax;
-    const pickLane = (above) => above
-      ? rand(upperTop, Math.max(upperTop + 1, upperBot))
-      : rand(lowerTop, Math.max(lowerTop + 1, lowerBot));
+    // Lane: anywhere in the player's movable area — lanes outside it spawned
+    // obstacles the player could not reach.
+    const pickLane = () => rand(F.lanes.yMin, F.lanes.yMax);
     const clashes = (y) => list.some((o) => !F.types[o.type].harmless &&
       Math.abs(o.x - spawnX) < F.laneWindow && Math.abs(o.laneY + o.offY - y) < F.laneGap);
-    const aboveFirst = rng() < 0.5;
-    let lane = pickLane(aboveFirst);
+    let lane = pickLane();
     if (clashes(lane)) {
-      lane = pickLane(!aboveFirst);
+      lane = pickLane();
       if (clashes(lane)) return false; // no clean lane: hold, retry shortly
     }
     if (!corridorSurvives()) return false;
@@ -198,8 +203,8 @@ export function Obstacles() {
         const budget = Math.max(0.8, (h.x - sledX) / Math.max(60, world));
         const approach = Math.min(B.approach, Math.max(0.5, budget * 0.38));
         const lift = Math.min(B.liftMax, Math.max(B.liftMin, budget - approach - B.beamIn - 0.3));
-        // The swoop starts above the band, top right.
-        o.laneY = rand(F.lanes.yMin, Math.max(F.lanes.yMin + 1, F.band.y0 - F.lanes.clearance));
+        // The swoop starts in the upper part of the lane range.
+        o.laneY = rand(F.lanes.yMin, F.lanes.yMin + 120);
         o.beam = {
           h, t: 0, x0: spawnX, y0: o.laneY,
           hoverY: h.zone.top - B.hover,
@@ -393,15 +398,23 @@ export function Obstacles() {
 
         // Lane movement, per the brief: duo bobs, eve drifts slowly, the
         // nimbus weaves, buzz shifts on a slight sine, ariel floats up
-        // across her pass. Everyone else holds their lane.
+        // across her pass. Everyone else holds their lane. On top of that the
+        // difficulty weave sways everything, wider and faster as the ramp
+        // climbs. offY is recomputed fresh each frame so it never accumulates.
         const m = F.types[o.type];
+        let off = 0;
         if (m.sine) {
-          o.offY = Math.sin(o.age * ((Math.PI * 2) / m.sine.period) + o.phase) * m.sine.amp;
+          off = Math.sin(o.age * ((Math.PI * 2) / m.sine.period) + o.phase) * m.sine.amp;
         } else if (m.rise) {
           const total = Math.max(1, o.x0 - (v.dx0 - F.despawnMargin));
           const k = Math.min(1, (o.x0 - o.x) / total);
-          o.offY = -m.rise * k;
+          off = -m.rise * k;
         }
+        if (!o.beam) {
+          const d = driftAt(clock);
+          if (d.amp > 0.01) off += Math.sin(o.age * ((Math.PI * 2) / d.period) + o.phase) * d.amp;
+        }
+        o.offY = off;
 
         // Shove physics (immunity kick), decaying.
         o.laneY += o.vy * dt;
