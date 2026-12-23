@@ -23,6 +23,7 @@ SURE = 50            # brightness that is definitely character
 GROW = 4             # dilate the sure pixels this far, to swallow black outlines
 ERODE = 2            # trim back, removing the dark blend ring the source left
 PAD = 4
+MIN_BLOB = 12        # drop specks: a stray pixel off the art reads as dirt on the card
 
 
 def _flood(mask):
@@ -47,6 +48,26 @@ def _flood(mask):
     return seen
 
 
+def _drop_specks(mask, min_px=MIN_BLOB):
+    """Keep only blobs of at least min_px pixels; stray dots read as dirt."""
+    h, w = mask.shape
+    seen = np.zeros((h, w), bool)
+    out = np.zeros((h, w), bool)
+    for y0 in range(h):
+        for x0 in range(w):
+            if mask[y0, x0] and not seen[y0, x0]:
+                q = deque([(y0, x0)]); seen[y0, x0] = True; pts = []
+                while q:
+                    y, x = q.popleft(); pts.append((y, x))
+                    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        ny, nx = y + dy, x + dx
+                        if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
+                            seen[ny, nx] = True; q.append((ny, nx))
+                if len(pts) >= min_px:
+                    for y, x in pts: out[y, x] = True
+    return out
+
+
 def key_frame(img):
     """Character out of a black background, for art drawn with black outlines.
 
@@ -66,6 +87,7 @@ def key_frame(img):
                      .filter(ImageFilter.MaxFilter(GROW * 2 + 1))) > 127
     holes = ~grown & ~_flood(~grown)
     solid = grown | holes
+    solid = _drop_specks(solid)
     masked = Image.fromarray((solid * 255).astype(np.uint8))
     if ERODE:
         masked = masked.filter(ImageFilter.MinFilter(ERODE * 2 + 1))
