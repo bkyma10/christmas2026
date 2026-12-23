@@ -114,109 +114,164 @@
     0.5,
     0.5
    ],
-   "appears_at": 6
+   "appears_at": 6,
+   "hitbox": 0.72,
+   "nominal_speed": 340,
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "note": "the original obstacle, unchanged: straight, single lane"
   },
-  "drone_b": {
-   "file": "sprites/drone_b.png",
-   "fw": 260,
-   "fh": 220,
-   "frames": 1,
-   "fps": 8,
-   "loop": true,
-   "pivot": [
-    0.5,
-    0.85
+  "nemo": {
+   "file": "sprites/obst_nemo.webp",
+   "kind": "animated webp (alpha)",
+   "fw": 220,
+   "fh": 209,
+   "appears_at": 17,
+   "hitbox": 0.7,
+   "nominal_speed": 400,
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "note": "small clownfish, quick and straight, adds 60px/s",
+   "frames": 22,
+   "fps": 7,
+   "cell": [
+    320,
+    304
+   ]
+  },
+  "duo": {
+   "file": "sprites/obst_duo.webp",
+   "kind": "animated webp (alpha)",
+   "fw": 200,
+   "fh": 179,
+   "appears_at": 28,
+   "hitbox": 0.65,
+   "nominal_speed": 330,
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "note": "owl, bobs gently as it flies, slows the player down rather than threatening",
+   "frames": 44,
+   "fps": 12,
+   "cell": [
+    156,
+    140
    ]
   },
   "eve": {
-   "file": "sprites/obst_eve.png",
-   "fw": 320,
-   "fh": 370,
-   "frames": 1,
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "file": "sprites/obst_eve.webp",
+   "kind": "animated webp (alpha)",
+   "fw": 210,
+   "fh": 195,
+   "appears_at": 39,
    "hitbox": 0.58,
-   "appears_at": 20,
-   "nominal_speed": 560,
-   "note": "hovering white robot, drifts slowly in its lane"
-  },
-  "buzz": {
-   "file": "sprites/obst_buzz.png",
-   "fw": 265,
-   "fh": 254,
-   "frames": 1,
-   "pivot": [
-    0.5,
-    0.5
-   ],
+   "nominal_speed": 350,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "hitbox": 0.6,
-   "appears_at": 45,
-   "nominal_speed": 300,
-   "note": "fast straight flier, adds 120px/s to the world speed"
+   "note": "hovers and drifts slowly in its lane",
+   "frames": 24,
+   "fps": 11,
+   "cell": [
+    144,
+    134
+   ]
   },
   "carpet": {
-   "file": "sprites/obst_carpet.png",
-   "fw": 285,
-   "fh": 235,
-   "frames": 1,
-   "pivot": [
-    0.5,
-    0.5
-   ],
+   "file": "sprites/obst_carpet.webp",
+   "kind": "animated webp (alpha)",
+   "fw": 300,
+   "fh": 189,
+   "appears_at": 50,
+   "hitbox": 0.75,
+   "nominal_speed": 300,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "hitbox": 0.8,
-   "appears_at": 60,
-   "nominal_speed": 260,
-   "note": "slow and wide, occupies two lanes; the big hitbox is forgiving at 0.80"
+   "note": "wide and slow, the most forgiving hitbox for its size",
+   "frames": 19,
+   "fps": 14,
+   "cell": [
+    320,
+    202
+   ]
   },
-  "catbus": {
-   "file": "sprites/obst_catbus.png",
-   "fw": 460,
-   "fh": 264,
-   "frames": 1,
-   "pivot": [
-    0.5,
-    0.5
-   ],
+  "kiki": {
+   "file": "sprites/obst_kiki.webp",
+   "kind": "animated webp (alpha)",
+   "fw": 300,
+   "fh": 163,
+   "appears_at": 61,
+   "hitbox": 0.7,
+   "nominal_speed": 480,
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "hitbox": 0.78,
-   "appears_at": 90,
-   "nominal_speed": 320,
-   "note": "large and quick, needs a 1.2s telegraph"
+   "note": "wide and quick, adds 100px/s",
+   "frames": 2,
+   "fps": 8,
+   "cell": [
+    320,
+    174
+   ]
   },
   "nimbus": {
-   "file": "sprites/obst_nimbus.png",
-   "fw": 460,
-   "fh": 525,
-   "frames": 1,
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "file": "sprites/obst_nimbus.webp",
+   "kind": "animated webp (alpha)",
+   "fw": 220,
+   "fh": 220,
+   "appears_at": 72,
    "hitbox": 0.62,
-   "appears_at": 75,
    "nominal_speed": 380,
-   "note": "weaves up and down on a sine path, 40px amplitude"
-  },
-  "ufo": {
-   "file": "sprites/obst_ufo.png",
-   "fw": 520,
-   "fh": 299,
-   "frames": 1,
-   "pivot": [
-    0.5,
-    0.5
-   ],
    "faces": "left (travels right to left, toward a sled coming from the left)",
-   "hitbox": 0.7,
-   "appears_at": 30,
-   "nominal_speed": 440,
-   "note": "rare, crosses from the top, beams houses in the top tier"
+   "note": "weaves: sine path, 40px amplitude, 1.6s period",
+   "frames": 7,
+   "fps": 15,
+   "cell": [
+    150,
+    150
+   ]
+  },
+  "ariel": {
+   "file": "sprites/obst_ariel.webp",
+   "kind": "animated webp (alpha)",
+   "fw": 245,
+   "fh": 226,
+   "appears_at": 83,
+   "hitbox": 0.6,
+   "nominal_speed": 320,
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "note": "slow and graceful, floats up 30px across her pass, bubbles trail her",
+   "frames": 17,
+   "fps": 5,
+   "cell": [
+    208,
+    192
+   ]
+  },
+  "buzz": {
+   "file": "sprites/obst_buzz.webp",
+   "kind": "animated webp (alpha)",
+   "fw": 300,
+   "fh": 192,
+   "appears_at": 94,
+   "hitbox": 0.65,
+   "nominal_speed": 520,
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "note": "fast, adds 120px/s, slight sine of 20px",
+   "frames": 4,
+   "fps": 8,
+   "cell": [
+    316,
+    202
+   ]
+  },
+  "catbus": {
+   "file": "sprites/obst_catbus.webp",
+   "kind": "animated webp (alpha)",
+   "fw": 320,
+   "fh": 152,
+   "appears_at": 105,
+   "hitbox": 0.78,
+   "nominal_speed": 420,
+   "faces": "left (travels right to left, toward a sled coming from the left)",
+   "note": "large, needs a 1.2s telegraph",
+   "frames": 3,
+   "fps": 8,
+   "cell": [
+    320,
+    152
+   ]
   }
  },
  "houses": {
@@ -341,17 +396,6 @@
     0.5,
     0.85
    ]
-  },
-  "balloons": {
-   "file": "sprites/prop_balloons.png",
-   "fw": 403,
-   "fh": 750,
-   "frames": 1,
-   "pivot": [
-    0.5,
-    1.0
-   ],
-   "note": "released from a house in the top difficulty tier; cosmetic, rises and drifts left, no collision"
   }
  },
  "background": {

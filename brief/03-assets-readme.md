@@ -13,14 +13,6 @@ Everything KIMI needs. `manifest.json` is the contract.
 | `cast.sled_dog_run` | 5 | 1121 x 571 | 8 | yes | **the rig**: sleigh, couple, animated dog, reins baked. Draw this one |
 | `cast.sled_dog_run_drop` | 5 | 1239 x 572 | 8 | yes | same rig, man mid throw, height matched to the run strip |
 | `cast.sled_dog_crash` | 1 | 1079 x 512 | | | the crash state, drawn in place of the rig when the run ends |
-| `obstacles.drone` | 1 | 260 x 220 | 8 | yes | rotors spin in code |
-| `obstacles.eve` | 1 | 320 x 370 | | | from 25 s |
-| `obstacles.buzz` | 1 | 265 x 254 | | | from 45 s |
-| `obstacles.carpet` | 1 | 285 x 235 | | | from 70 s, wide and slow |
-| `obstacles.catbus` | 1 | 460 x 264 | | | from 95 s |
-| `obstacles.nimbus` | 1 | 460 x 525 | | | from 95 s, weaves |
-| `obstacles.ufo` | 1 | 520 x 299 | | | from 115 s, beams houses |
-| `props.balloons` | 1 | 403 x 750 | | | released by a house in the top tier |
 | `houses.house_a` to `house_d` | 1 | 640 x 580 | 8 | yes | four cottages, each with a `dropZone` |
 | `props.pine` | 1 | 340 x 440 | | | snowy pine |
 | `props.fence` | 1 | 520 x 180 | | | tileable fence run |
@@ -33,7 +25,30 @@ Everything KIMI needs. `manifest.json` is the contract.
 | `background.moon` | 1 | 280 x 280 | | | pale moon, halo baked for a dark sky |
 | `pickups.star` | 1 | 180 x 180 | 8 | yes | spin it in code, see below |
 | `pickups.present` | 1 | 150 x 150 | | | the falling gift |
-| `obstacles.drone_b` | 1 | 260 x 220 | 8 | yes | second colourway, rotors in code |
+
+## The obstacles
+
+Ten flyers, all animated WebP with alpha except the drone, all facing left because the sled comes from the left. Play each one at its own fps from the manifest and loop it: the animations are baked and are not retimed to the world speed.
+
+| key | frames | cell | fps | loop | drawn at | joins at |
+|---|---|---|---|---|---|---|
+| `obstacles.drone` | 1 | 260 x 220 | — | still | 260 x 220 | 6 s |
+| `obstacles.nemo` | 22 | 320 x 304 | 7 | 3.1 s | 220 tall | 17 s |
+| `obstacles.duo` | 44 | 156 x 140 | 12 | 3.7 s | 200 tall | 28 s |
+| `obstacles.eve` | 24 | 144 x 134 | 11 | 2.2 s | 210 tall | 39 s |
+| `obstacles.carpet` | 19 | 320 x 202 | 14 | 1.4 s | 300 wide | 50 s |
+| `obstacles.kiki` | 2 | 320 x 174 | 8 | 0.25 s | 300 wide | 61 s |
+| `obstacles.nimbus` | 7 | 150 x 150 | 15 | 0.5 s | 220 tall | 72 s |
+| `obstacles.ariel` | 17 | 208 x 192 | 5 | 3.4 s | 245 tall | 83 s |
+| `obstacles.buzz` | 4 | 316 x 202 | 8 | 0.5 s | 300 tall | 94 s |
+| `obstacles.catbus` | 3 | 320 x 152 | 8 | 0.4 s | 320 wide | 105 s |
+
+The whole set weighs 0.64 MB, which is why they ship as WebP rather than frames.
+
+They arrived as small animations on a black background and were cut out with `tools/cutout_animated.py`. Two traps are worth knowing if any are ever redone:
+
+- **Flooding the black background does not work on them.** The art is drawn with black outlines, so the background is connected to every dark interior and the catbus windows, Nemo's stripes and Jasmine's hair come back punched out. The script instead takes the bright pixels as certainly-character, grows them far enough to swallow the outlines, fills everything enclosed, then trims back.
+- **Keep each clip's own frame rate.** They were GIFs at 5 to 15 fps; 2 to 4 frame pose flips are forced to 8 fps so they do not look frozen. Retiming them all to one rate destroys the timing the artist drew.
 
 ## Pickups and obstacles
 
@@ -61,7 +76,7 @@ python tools/cutout_video.py assets/sprites/raw/couple_wave_master.mp4 /tmp/wave
 
 Browser support: animated WebP with alpha plays in Chrome, Firefox, Safari 14+ and every current mobile browser. No fallback is shipped. If one is ever needed, the first frame works as a still.
 
-**Birds are retired.** The sprite still exists as `sprites/bird.png` but it is not in the manifest and must never be spawned. The obstacles are the drone and the six flyers listed in the clips table above.
+**Birds are retired.** The sprite still exists as `sprites/bird.png` but it is not in the manifest and must never be spawned. The obstacles are the ten flyers in the table above.
 
 **Drones need motion, not frames.** Two colourways exist so the village has variety. For rotors, draw the drone then overlay a semi-transparent disc on each rotor arm rotating at a different speed. Better than sprite frames and free.
 
